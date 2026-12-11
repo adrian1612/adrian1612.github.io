@@ -1,6 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
-const AxeBuilder = require("@axe-core/playwright").default;\n\nasync function revealAnimatedSections(page) {\n  await page.evaluate(async () => {\n    const step = Math.max(400, Math.floor(window.innerHeight * 0.75));\n    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {\n      window.scrollTo(0, y);\n      await new Promise((resolve) => setTimeout(resolve, 100));\n    }\n    window.scrollTo(0, 0);\n  });\n  await page.waitForTimeout(700);\n}
+const AxeBuilder = require("@axe-core/playwright").default;
+
+async function revealAnimatedSections(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(700);
+}
 
 test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {
   const pageErrors = [];
@@ -22,6 +34,7 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
   expect(pageErrors).toEqual([]);
   expect(failedFirstPartyRequests).toEqual([]);
 
+  await revealAnimatedSections(page);
   fs.mkdirSync("test-results/visual-review", { recursive: true });
   await page.screenshot({ path: "test-results/visual-review/desktop-full.png", fullPage: true });
 });
@@ -71,8 +84,9 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("#project .project-card").first()).toBeVisible();
+  await revealAnimatedSections(page);
   fs.mkdirSync("test-results/visual-review", { recursive: true });
   await page.screenshot({ path: "test-results/visual-review/mobile-full.png", fullPage: true });
 });

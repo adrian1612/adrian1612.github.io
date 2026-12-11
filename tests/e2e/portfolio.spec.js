@@ -26,7 +26,7 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
     }
   });
 
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
   await expect(page.locator("#header .logo .sitename")).toContainText("Adrian");
   await expect(page.locator("#hero h1")).toContainText("Engineering dependable software");
   await expect(page.locator("#project .project-card").first()).toBeVisible();
@@ -43,7 +43,15 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
 });
 
 test("all local images load successfully", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
+  await page.locator("img").evaluateAll(async (images) => {
+    await Promise.all(images.map(async (image) => {
+      image.loading = "eager";
+      image.removeAttribute("loading");
+      try { await image.decode(); } catch { /* The assertion below reports failed images. */ }
+    }));
+  });
+
   const brokenImages = await page.locator("img").evaluateAll((images) =>
     images
       .filter((image) => image.currentSrc.startsWith(window.location.origin))
@@ -56,7 +64,7 @@ test("all local images load successfully", async ({ page }) => {
 
 test("mobile navigation is keyboard-operable and exposes its state", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
 
   const toggle = page.getByRole("button", { name: "Open navigation" });
   await expect(toggle).toBeVisible();
@@ -75,7 +83,7 @@ test("mobile navigation is keyboard-operable and exposes its state", async ({ pa
 test("layout does not overflow common mobile and desktop viewports", async ({ page }, testInfo) => {
   for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/tailwind-preview.html", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#project .project-card").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const dimensions = await page.evaluate(() => ({
@@ -87,7 +95,7 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
   await expect(page.locator("#project .project-card").first()).toBeVisible();
   await revealAnimatedSections(page);
   if (testInfo.project.name === "chromium") {
@@ -97,7 +105,7 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
 });
 
 test("homepage meets automated WCAG A and AA checks for serious and critical issues", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -119,7 +127,7 @@ test("homepage meets automated WCAG A and AA checks for serious and critical iss
 
 test("mobile navigation closes after selecting a section", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
 
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.locator("#header")).toHaveClass(/header-show/);
@@ -129,7 +137,7 @@ test("mobile navigation closes after selecting a section", async ({ page }) => {
 });
 
 test("project carousels advance and return between slides", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
 
   const carousel = page.locator("#project .project-carousel").first();
   const slides = carousel.locator(".gallery-slide");
@@ -143,7 +151,7 @@ test("project carousels advance and return between slides", async ({ page }) => 
 });
 
 test("resume download and local page resources are served successfully", async ({ page, request }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
 
   const resumeLink = page.getByRole("link", { name: /download resume/i });
   const resumeHref = await resumeLink.getAttribute("href");
@@ -156,7 +164,7 @@ test("resume download and local page resources are served successfully", async (
 });
 
 test("Knockout-backed portfolio sections render their model data", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "networkidle" });
 
   await expect(page.locator("#skills .tech-badge")).toHaveCount(14);
   await expect(page.locator("#resume .resume-item")).toHaveCount(9);
@@ -167,7 +175,7 @@ test("Knockout-backed portfolio sections render their model data", async ({ page
 });
 
 test("SEO and social metadata expose the expected canonical portfolio identity", async ({ page }) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/tailwind-preview.html", { waitUntil: "domcontentloaded" });
 
   await expect(page).toHaveTitle(/Adrian A\. Jaspio.*\.NET Software Engineer/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /portfolio/i);

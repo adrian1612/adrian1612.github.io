@@ -28,7 +28,7 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
 
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("#header .logo .sitename")).toContainText("Adrian");
-  await expect(page.locator("#hero h2")).toContainText("Adrian");
+  await expect(page.locator("#hero h1")).toContainText("Engineering dependable software");
   await expect(page.locator("#project .project-card").first()).toBeVisible();
   await expect(page.locator("#contact")).toBeAttached();
 
@@ -132,13 +132,14 @@ test("project carousels advance and return between slides", async ({ page }) => 
   await page.goto("/", { waitUntil: "networkidle" });
 
   const carousel = page.locator("#project .project-carousel").first();
-  const slides = carousel.locator(".carousel-item");
-  await carousel.evaluate((element) => window.bootstrap.Carousel.getOrCreateInstance(element).pause());
-  await expect(slides.first()).toHaveClass(/active/);
-  await carousel.locator(".carousel-control-next").click();
-  await expect(slides.nth(1)).toHaveClass(/active/);
-  await carousel.locator(".carousel-control-prev").click();
-  await expect(slides.first()).toHaveClass(/active/);
+  const slides = carousel.locator(".gallery-slide");
+  await expect(slides.first()).toHaveClass(/is-active/);
+  await carousel.locator("[data-gallery-next]").click();
+  await expect(slides.nth(1)).toHaveClass(/is-active/);
+  await expect(carousel.locator("[data-gallery-current]")).toHaveText("02");
+  await carousel.locator("[data-gallery-prev]").click();
+  await expect(slides.first()).toHaveClass(/is-active/);
+  await expect(carousel.locator("[data-gallery-current]")).toHaveText("01");
 });
 
 test("resume download and local page resources are served successfully", async ({ page, request }) => {

@@ -4,6 +4,104 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = [...document.querySelectorAll("#navmenu a[href^='#']")];
   const scrollTop = document.querySelector("#scroll-top");
 
+  // Theme preference: dark, light, or the visitor's operating-system setting.
+  const themeTrigger = document.querySelector(".appearance-trigger");
+  const themeMenu = document.querySelector("#appearance-menu");
+  const themeOptions = [...document.querySelectorAll("[data-theme-choice]")];
+  const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeStorageKey = "portfolio-theme";
+  const allowedThemes = new Set(["dark", "light", "system"]);
+
+  function getThemePreference() {
+    try {
+      const saved = localStorage.getItem(themeStorageKey);
+      return allowedThemes.has(saved) ? saved : "dark";
+    } catch {
+      return "dark";
+    }
+  }
+
+  let themePreference = getThemePreference();
+
+  function applyTheme(preference) {
+    const resolvedTheme = preference === "system"
+      ? (themeMedia.matches ? "dark" : "light")
+      : preference;
+    document.documentElement.dataset.theme = resolvedTheme;
+    document.documentElement.dataset.themePreference = preference;
+    if (themeMeta) {
+      themeMeta.setAttribute("content", resolvedTheme === "dark" ? "#0b1420" : "#f3f6f9");
+    }
+
+    themeOptions.forEach((option) => {
+      option.setAttribute("aria-pressed", String(option.dataset.themeChoice === preference));
+    });
+
+    if (themeTrigger) {
+      const icon = themeTrigger.querySelector("i:first-child");
+      if (icon) {
+        icon.className = resolvedTheme === "dark"
+          ? "fa-solid fa-moon"
+          : "fa-solid fa-sun";
+      }
+      themeTrigger.setAttribute(
+        "aria-label",
+        `Color theme: ${preference === "system" ? "System" : preference === "light" ? "Light Slate" : "Midnight Slate"}. Change color theme.`
+      );
+    }
+  }
+
+  function closeThemeMenu(restoreFocus = false) {
+    if (!themeMenu || !themeTrigger) return;
+    themeMenu.hidden = true;
+    themeTrigger.setAttribute("aria-expanded", "false");
+    if (restoreFocus) themeTrigger.focus();
+  }
+
+  themeTrigger?.addEventListener("click", () => {
+    const isOpen = themeTrigger.getAttribute("aria-expanded") === "true";
+    themeTrigger.setAttribute("aria-expanded", String(!isOpen));
+    if (themeMenu) themeMenu.hidden = isOpen;
+  });
+
+  themeOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      const preference = option.dataset.themeChoice;
+      if (!allowedThemes.has(preference)) return;
+      themePreference = preference;
+      applyTheme(themePreference);
+      try {
+        localStorage.setItem(themeStorageKey, themePreference);
+      } catch {
+        // Theme selection still works for this page when storage is unavailable.
+      }
+      closeThemeMenu(true);
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      themeMenu &&
+      themeTrigger &&
+      !themeMenu.hidden &&
+      !event.target.closest(".appearance-item")
+    ) {
+      closeThemeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && themeMenu && !themeMenu.hidden) {
+      closeThemeMenu(true);
+    }
+  });
+
+  themeMedia.addEventListener?.("change", () => {
+    if (themePreference === "system") applyTheme("system");
+  });
+  applyTheme(themePreference);
+
   function closeNavigation(restoreFocus = false) {
     if (!header || !toggle) return;
     header.classList.remove("header-show");

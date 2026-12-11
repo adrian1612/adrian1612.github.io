@@ -875,3 +875,55 @@ a:focus-visible,button:focus-visible { outline-color: #91d5ec; }
 @media (max-width: 560px) {
   .contact-section { background: #172b3d; }
 }
+
+
+/* Midnight Slate accessibility pass: enforce readable foregrounds on all audited content nodes. */
+.availability,
+.about-lead,
+.about-facts > div > span,
+.about-facts > div > strong,
+a[aria-label="facebook"] > span[data-bind="text: Name"],
+a[aria-label="linkedin"] > span[data-bind="text: Name"],
+a[aria-label="youtube"] > span[data-bind="text: Name"],
+.heading-aside > p,
+.experience-intro > p,
+.featured-copy > h3,
+.featured-copy > .project-tags > span,
+.project-tags > span,
+.secondary-copy > .project-tags > span,
+.scope-list > div > span,
+.work-tile > span,
+.work-tile > h3,
+.work-tile > p,
+.expertise-feature > h3,
+.focus-strip > div > span,
+.focus-strip > div > h3,
+.focus-strip > div > p,
+.contact-inner > div > h2,
+a[href^="mailto:"] {
+  color: #d5e1eb !important;
+}
+.about-facts > div > span,
+.heading-aside > p,
+.experience-intro > p,
+.work-tile > p,
+.focus-strip > div > p,
+.about-lead {
+  color: #c0ceda !important;
+}
+.project-tags > span,
+.featured-copy > .project-tags > span,
+.secondary-copy > .project-tags > span {
+  background-color: #263b4d;
+  border-color: #526b80;
+  color: #d8eaf4 !important;
+}
+.scope-list > div > span,
+.work-tile > span,
+.focus-strip > div > span,
+a[aria-label="facebook"] > span[data-bind="text: Name"],
+a[aria-label="linkedin"] > span[data-bind="text: Name"],
+a[aria-label="youtube"] > span[data-bind="text: Name"] {
+  color: #a9d9ed !important;
+}
+.availability { color: #b6e8d0 !important; }

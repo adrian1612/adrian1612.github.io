@@ -27,8 +27,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build production assets
+        run: npm run build
+
       - name: Run unit tests
-        run: npm install --no-audit --no-fund && npm run test:unit
+        run: npm run test:unit
 
   browser-tests:
     name: Cross-browser, responsive and accessibility tests

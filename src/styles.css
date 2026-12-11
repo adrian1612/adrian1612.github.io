@@ -1991,3 +1991,66 @@ html[data-theme="light"] .developer-project-card .project-tags span {
 html[data-theme="light"] .developer-project-card .inline-link {
   color: #245f80 !important;
 }
+
+
+/* Light Slate refinements for remaining branded panels and icon containers. */
+html[data-theme="light"] .experience-intro {
+  color: #263e53 !important;
+  background: #e3edf4 !important;
+  border: 1px solid #c8d9e5 !important;
+}
+html[data-theme="light"] .experience-intro .mono-label {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .experience-intro p {
+  color: #20394f !important;
+}
+html[data-theme="light"] .experience-mark span {
+  color: #6b9bb7 !important;
+}
+html[data-theme="light"] .developer-project-icon {
+  color: #245f80 !important;
+  background: #e2eef5 !important;
+  border-color: #b9d0df !important;
+}
+html[data-theme="light"] .package-family-icon {
+  color: #245f80 !important;
+  background: #e2eef5 !important;
+  border: 1px solid #c4d7e4 !important;
+  border-radius: 5px !important;
+}
+html[data-theme="light"] .package-family-arrow {
+  color: #526f84 !important;
+}
+html[data-theme="light"] .library-feature .library-connector:before {
+  background: #91adbf !important;
+}
+html[data-theme="light"] .library-feature .library-connector:after {
+  border-color: #91adbf !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid > div {
+  color: #263e53 !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid strong {
+  color: #20394f !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid small {
+  color: #4c6478 !important;
+}
+html[data-theme="light"] .library-feature .library-core-node {
+  color: #20394f !important;
+}
+html[data-theme="light"] .library-feature .library-core-node > span,
+html[data-theme="light"] .library-feature .library-core-node small {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .library-core-node strong {
+  color: #20394f !important;
+}
+html[data-theme="light"] .library-feature .library-panel-head span:last-child {
+  color: #526f84 !important;
+}
+html[data-theme="light"] .library-feature .package-family-item:hover {
+  background: #f0f6fa !important;
+  border-color: #8fb5cb !important;
+}

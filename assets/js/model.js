@@ -4,9 +4,9 @@ class Info {
         this.Degree = 'Bachelor of Science In Information System';
         this.Email = 'adrianjaspio@gmail.com';
         this.website = { Name: 'adrian1612.github.io', Link: 'https://adrian1612.github.io' };
-        this.profile = 'assets/img/profile.jpg';
-        this.banner = 'assets/img/banner4.jpg';
-        this.AboutPicture = 'assets/img/CloseUpSide2.1.png';
+        this.profile = '/assets/img/profile.jpg';
+        this.banner = '/assets/img/banner4.jpg';
+        this.AboutPicture = '/assets/img/CloseUpSide2.1.png';
         this.social = [
             { 
                 Name: 'facebook', 
@@ -103,43 +103,43 @@ class Info {
             Title: 'Program Management System',
             Description: 'A centralized portal for related business applications, bringing together project, employee, client, dashboard, and reporting functions.',
             Imgs: [
-                { title: 'Profile', src: 'assets/img/Projects/PMS/Profile.png' },
-                { title: 'Dashboard', src: 'assets/img/Projects/PMS/Dashboard.png' },
-                { title: 'Login', src: 'assets/img/Projects/PMS/Login.png' },
+                { title: 'Profile', src: '/assets/img/Projects/PMS/Profile.png' },
+                { title: 'Dashboard', src: '/assets/img/Projects/PMS/Dashboard.png' },
+                { title: 'Login', src: '/assets/img/Projects/PMS/Login.png' },
             ]
         }, {
             Title: 'HR Management System',
             Description: 'A web-based HR application covering company structure, employee records, holidays, employee separation, and reporting.',
             Imgs: [
-                { title: 'Dashboard', src: 'assets/img/Projects/HRMS/Dashboard.png' },
-                { title: 'Employees', src: 'assets/img/Projects/HRMS/Employees.png' },
+                { title: 'Dashboard', src: '/assets/img/Projects/HRMS/Dashboard.png' },
+                { title: 'Employees', src: '/assets/img/Projects/HRMS/Employees.png' },
             ]
         }, {
             Title: 'Gatepass Management System',
             Description: 'A web-based workflow for monitoring company assets and managing gatepass requests and approvals.',
             Imgs: [
-                { title: 'Dashboard', src: 'assets/img/Projects/Gatepass/Dashboard.png' },
-                { title: 'For Approval', src: 'assets/img/Projects/Gatepass/ForApproval.png' },
+                { title: 'Dashboard', src: '/assets/img/Projects/Gatepass/Dashboard.png' },
+                { title: 'For Approval', src: '/assets/img/Projects/Gatepass/ForApproval.png' },
             ]
         },{
             Title: 'Accounting System',
             Description: 'A web-based accounting application with journal and chart-of-account functionality.',
             Imgs: [
-                { title: 'Journal', src: 'assets/img/Projects/AccountingSystem/Journal.png' },
-                { title: 'Chart of Account', src: 'assets/img/Projects/AccountingSystem/ChartOfAccount.png' },
+                { title: 'Journal', src: '/assets/img/Projects/AccountingSystem/Journal.png' },
+                { title: 'Chart of Account', src: '/assets/img/Projects/AccountingSystem/ChartOfAccount.png' },
             ]
         },{
             Title: 'Attendance System',
             Description: 'A web-based timekeeping application for employee attendance tracking.',
             Imgs: [
-                { title: 'Employee', src: 'assets/img/Projects/Attendance/PerEmployee.png' },
-                { title: 'Dashboard', src: 'assets/img/Projects/Attendance/Dashboard.png' },
+                { title: 'Employee', src: '/assets/img/Projects/Attendance/PerEmployee.png' },
+                { title: 'Dashboard', src: '/assets/img/Projects/Attendance/Dashboard.png' },
             ]
         },{
             Title: 'Purchasing',
             Description: 'A purchasing application supporting supplier information and procurement workflows.',
             Imgs: [
-                { title: 'Supplier', src: 'assets/img/Projects/Purchasing/Supplier.png' },
+                { title: 'Supplier', src: '/assets/img/Projects/Purchasing/Supplier.png' },
             ]
         },]
         this.gitRelease = [{

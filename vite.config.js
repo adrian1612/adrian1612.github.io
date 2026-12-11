@@ -6,6 +6,12 @@ export default defineConfig({
   plugins: [tailwindcss()],
   build: {
     outDir: "dist",
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        homepage: "index.html",
+        tailwindPreview: "tailwind-preview.html"
+      }
+    }
   }
 });

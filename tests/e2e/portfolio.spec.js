@@ -13,7 +13,7 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
   });
 
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator(".sitename")).toContainText("Adrian");
+  await expect(page.locator("#header .logo .sitename")).toContainText("Adrian");
   await expect(page.locator("#hero h2")).toContainText("Adrian");
   await expect(page.locator("#project .project-card").first()).toBeVisible();
   await expect(page.locator("#contact")).toBeAttached();

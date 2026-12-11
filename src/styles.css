@@ -1866,3 +1866,128 @@ html[data-theme="light"] .node-primary .node-icon,
 html[data-theme="light"] .architecture-node .node-icon {
   color: #245d7d !important;
 }
+
+
+/* Light Slate completion pass: explicitly restyle components that had standalone Midnight Slate surfaces. */
+html[data-theme="light"] .experience-intro {
+  color: #f2f7fa !important;
+  background: #315a76 !important;
+}
+html[data-theme="light"] .experience-intro .mono-label {
+  color: #d7edf7 !important;
+}
+html[data-theme="light"] .experience-intro p {
+  color: #f1f7fb !important;
+}
+html[data-theme="light"] .other-work-grid .work-tile {
+  color: #263e53 !important;
+  background: #ffffff !important;
+  border-color: #d8e2e9 !important;
+}
+html[data-theme="light"] .other-work-grid .work-tile > span {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .other-work-grid .work-tile > h3 {
+  color: #20394f !important;
+}
+html[data-theme="light"] .other-work-grid .work-tile > p {
+  color: #4c6478 !important;
+}
+html[data-theme="light"] .library-feature {
+  color: #263e53 !important;
+  background: #e3edf4 !important;
+  border-color: #c8d9e5 !important;
+}
+html[data-theme="light"] .library-feature .project-meta,
+html[data-theme="light"] .library-feature .project-meta span,
+html[data-theme="light"] .library-feature .project-type,
+html[data-theme="light"] .library-feature .project-tags span {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature h3,
+html[data-theme="light"] .library-feature h3 em {
+  color: #20394f !important;
+}
+html[data-theme="light"] .library-feature .library-description {
+  color: #4c6478 !important;
+}
+html[data-theme="light"] .library-feature .package-family-heading,
+html[data-theme="light"] .library-feature .package-family-heading span,
+html[data-theme="light"] .library-feature .package-family-heading span:last-child {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .package-family-item {
+  color: #263e53 !important;
+  background: #ffffff !important;
+  border-color: #cbdbe5 !important;
+}
+html[data-theme="light"] .library-feature .package-family-name {
+  color: #263e53 !important;
+}
+html[data-theme="light"] .library-feature .package-family-version,
+html[data-theme="light"] .library-feature .package-family-arrow,
+html[data-theme="light"] .library-feature .package-family-icon {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .library-actions .inline-link {
+  color: #245f80 !important;
+}
+html[data-theme="light"] .library-feature .library-architecture {
+  color: #2b465c !important;
+  background: #f5f8fa !important;
+  border-color: #cbdbe5 !important;
+}
+html[data-theme="light"] .library-feature .library-panel-head,
+html[data-theme="light"] .library-feature .library-panel-head span,
+html[data-theme="light"] .library-feature .library-panel-head span:last-child {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .library-core-node {
+  background: #d7eaf3 !important;
+  border-color: #76a9c3 !important;
+}
+html[data-theme="light"] .library-feature .library-core-node > span,
+html[data-theme="light"] .library-feature .library-core-node small {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .library-core-node strong {
+  color: #20394f !important;
+}
+html[data-theme="light"] .library-feature .library-connector {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid > div {
+  background: #ffffff !important;
+  border-color: #cbdbe5 !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid strong {
+  color: #263e53 !important;
+}
+html[data-theme="light"] .library-feature .library-adapter-grid small,
+html[data-theme="light"] .library-feature .library-panel-foot {
+  color: #4c6478 !important;
+}
+html[data-theme="light"] .developer-project-card {
+  color: #263e53 !important;
+  background: #ffffff !important;
+  border-color: #d8e2e9 !important;
+}
+html[data-theme="light"] .developer-project-card .developer-project-meta,
+html[data-theme="light"] .developer-project-card .developer-project-meta span,
+html[data-theme="light"] .developer-project-card .developer-project-meta span:last-child {
+  color: #315c78 !important;
+}
+html[data-theme="light"] .developer-project-card h3 {
+  color: #20394f !important;
+}
+html[data-theme="light"] .developer-project-card > p {
+  color: #4c6478 !important;
+}
+html[data-theme="light"] .developer-project-card .project-tags span {
+  color: #315c78 !important;
+  background: #edf4f8 !important;
+  border-color: #c4d7e4 !important;
+}
+html[data-theme="light"] .developer-project-card .inline-link {
+  color: #245f80 !important;
+}

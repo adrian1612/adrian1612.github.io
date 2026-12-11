@@ -175,7 +175,7 @@ test("Knockout-backed portfolio sections render their model data", async ({ page
   await expect(page.locator("#project .project-card")).toHaveCount(6);
   await expect(page.locator("#publish .resource-card")).toHaveCount(1);
   await expect(page.locator("#git .resource-card")).toHaveCount(1);
-  await expect(page.locator("#header .social-links a")).toHaveCount(3);
+  await expect(page.locator("#about .social-links a")).toHaveCount(3);
 });
 
 test("SEO and social metadata expose the expected canonical portfolio identity", async ({ page }) => {

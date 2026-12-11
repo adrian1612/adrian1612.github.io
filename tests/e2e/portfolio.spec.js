@@ -106,3 +106,31 @@ test("public portfolio does not expose excluded internal tools or unselected pro
   await expect(page.locator("body")).not.toContainText("SQL Server Backup Tool");
   await expect(page.locator("body")).not.toContainText("IAN Studio");
 });
+
+
+test("theme menu switches, persists, and follows the system preference", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const trigger = page.getByRole("button", { name: /change color theme/i });
+  const menu = page.locator("#appearance-menu");
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await trigger.click();
+  await expect(menu).toBeVisible();
+
+  await menu.getByRole("button", { name: /Light Slate/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(menu).toBeHidden();
+  await expect(page.locator("meta[name='theme-color']")).toHaveAttribute("content", "#f3f6f9");
+  expect(await page.evaluate(() => localStorage.getItem("portfolio-theme"))).toBe("light");
+
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+  await page.getByRole("button", { name: /change color theme/i }).click();
+  await page.locator("#appearance-menu").getByRole("button", { name: /System/ }).click();
+  expect(await page.evaluate(() => localStorage.getItem("portfolio-theme"))).toBe("system");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});

@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");\nconst fs = require("node:fs");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {

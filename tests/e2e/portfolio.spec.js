@@ -36,8 +36,10 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
   expect(failedFirstPartyRequests).toEqual([]);
 
   await revealAnimatedSections(page);
-  fs.mkdirSync("test-results/visual-review", { recursive: true });
-  await page.screenshot({ path: "test-results/visual-review/desktop-full.png", fullPage: true });
+  if (testInfo.project.name === "chromium") {
+    fs.mkdirSync("test-results/visual-review", { recursive: true });
+    await page.screenshot({ path: "test-results/visual-review/desktop-full.png", fullPage: true });
+  }
 });
 
 test("all local images load successfully", async ({ page }) => {
@@ -88,8 +90,10 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("#project .project-card").first()).toBeVisible();
   await revealAnimatedSections(page);
-  fs.mkdirSync("test-results/visual-review", { recursive: true });
-  await page.screenshot({ path: "test-results/visual-review/mobile-full.png", fullPage: true });
+  if (testInfo.project.name === "chromium") {
+    fs.mkdirSync("test-results/visual-review", { recursive: true });
+    await page.screenshot({ path: "test-results/visual-review/mobile-full.png", fullPage: true });
+  }
 });
 
 test("homepage meets automated WCAG A and AA checks for serious and critical issues", async ({ page }) => {

@@ -115,3 +115,60 @@ test("homepage meets automated WCAG A and AA checks for serious and critical iss
     }))
   ).toEqual([]);
 });
+
+
+test("mobile navigation closes after selecting a section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.locator("#header")).toHaveClass(/header-show/);
+  await page.locator("#navmenu a[href="#about"]").click();
+  await expect(page.locator("#header")).not.toHaveClass(/header-show/);
+  await expect(page).toHaveURL(/#about$/);
+});
+
+test("project carousels advance and return between slides", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const carousel = page.locator("#project .project-carousel").first();
+  const slides = carousel.locator(".carousel-item");
+  await expect(slides.first()).toHaveClass(/active/);
+  await carousel.locator(".carousel-control-next").click();
+  await expect(slides.nth(1)).toHaveClass(/active/);
+  await carousel.locator(".carousel-control-prev").click();
+  await expect(slides.first()).toHaveClass(/active/);
+});
+
+test("resume download and local page resources are served successfully", async ({ page, request }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const resumeLink = page.getByRole("link", { name: /download resume/i });
+  const resumeHref = await resumeLink.getAttribute("href");
+  expect(resumeHref).toBeTruthy();
+
+  const response = await request.get(new URL(resumeHref, page.url()).toString());
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect(Number(response.headers()["content-length"] || 0)).toBeGreaterThan(0);
+});
+
+test("Knockout-backed portfolio sections render their model data", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  await expect(page.locator("#skills .progress")).toHaveCount(16);
+  await expect(page.locator("#resume .resume-item")).toHaveCount(9);
+  await expect(page.locator("#project .project-card")).toHaveCount(6);
+  await expect(page.locator("#publish .resource-card")).toHaveCount(1);
+  await expect(page.locator("#git .resource-card")).toHaveCount(1);
+  await expect(page.locator("#header .social-links a")).toHaveCount(3);
+});
+
+test("SEO and social metadata expose the expected canonical portfolio identity", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  await expect(page).toHaveTitle(/Adrian Jaspio.*Full-Stack Developer/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /portfolio/i);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://adrian1612.github.io/");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+});

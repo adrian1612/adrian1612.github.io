@@ -92,12 +92,14 @@ class Info {
             { Name: 'Windows Application Development' },
             { Name: 'WordPress / CMS' }
         ];
-        this.nugetPublished = [{
-            Title: 'AJDBLib.Core',
-            Link: 'https://www.nuget.org/packages/AJDBLib.Core/',
-            Icon: 'https://api.nuget.org/v3-flatcontainer/ajdblib.core/1.1.0/icon',
-            Version: '1.1.0'
-        },
+        this.nugetPublished = [
+            { Title: 'AJDBLib.Core', Link: 'https://www.nuget.org/packages/AJDBLib.Core/1.1.0', Icon: 'fa-solid fa-database', Version: '1.1.0' },
+            { Title: 'AJDBLib.Core.DependencyInjection', Link: 'https://www.nuget.org/packages/AJDBLib.Core.DependencyInjection/1.1.0', Icon: 'fa-solid fa-plug', Version: '1.1.0' },
+            { Title: 'AJDBLib.Core.SqlServer', Link: 'https://www.nuget.org/packages/AJDBLib.Core.SqlServer/1.1.0', Icon: 'fa-solid fa-server', Version: '1.1.0' },
+            { Title: 'AJDBLib.Core.PostgreSql', Link: 'https://www.nuget.org/packages/AJDBLib.Core.PostgreSql/1.1.0', Icon: 'fa-solid fa-database', Version: '1.1.0' },
+            { Title: 'AJDBLib.Core.MySql', Link: 'https://www.nuget.org/packages/AJDBLib.Core.MySql/1.1.0', Icon: 'fa-solid fa-database', Version: '1.1.0' },
+            { Title: 'AJDBLib.Core.SQLite', Link: 'https://www.nuget.org/packages/AJDBLib.Core.SQLite/1.1.0', Icon: 'fa-solid fa-database', Version: '1.1.0' },
+            { Title: 'AJDBLib.FileDB', Link: 'https://www.nuget.org/packages/AJDBLib.FileDB/1.1.0', Icon: 'fa-solid fa-folder-open', Version: '1.1.0' }
         ];
         this.Projects = [{
             Title: 'Program Management System',

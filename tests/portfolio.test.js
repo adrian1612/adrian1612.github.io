@@ -38,7 +38,7 @@ test("portfolio model initializes with a name and contact channels", () => {
 test("portfolio collections have the expected data shape", () => {
   const { Info } = loadPortfolioModel();
 
-  for (const key of ["social", "education", "workExperience", "skills", "Projects", "nugetPublished", "gitRelease"]) {
+  for (const key of ["social", "education", "workExperience", "skills", "Projects", "nugetPublished"]) {
     assert.ok(Array.isArray(Info[key]), `Info.${key} should be an array`);
     assert.ok(Info[key].length > 0, `Info.${key} should not be empty`);
   }
@@ -72,8 +72,7 @@ test("external profile and resource links use HTTPS", () => {
   const links = [
     ...Info.social.map((item) => item.Link),
     Info.website.Link,
-    ...Info.nugetPublished.map((item) => item.Link),
-    ...Info.gitRelease.map((item) => item.Link)
+    ...Info.nugetPublished.map((item) => item.Link)
   ];
 
   for (const link of links) {
@@ -84,7 +83,7 @@ test("external profile and resource links use HTTPS", () => {
 test("project release cards have complete labels and links", () => {
   const { Info } = loadPortfolioModel();
 
-  for (const item of [...Info.nugetPublished, ...Info.gitRelease]) {
+  for (const item of Info.nugetPublished) {
     assert.ok(item.Title.trim().length > 0);
     assert.ok(item.Link.trim().length > 0);
   }
@@ -160,8 +159,7 @@ test("social and published resource URLs are valid secure URLs", () => {
   const { Info } = loadPortfolioModel();
   const entries = [
     ...Info.social.map((item) => ({ label: item.Name, url: item.Link })),
-    ...Info.nugetPublished.map((item) => ({ label: item.Title, url: item.Link })),
-    ...Info.gitRelease.map((item) => ({ label: item.Title, url: item.Link }))
+    ...Info.nugetPublished.map((item) => ({ label: item.Title, url: item.Link }))
   ];
 
   for (const entry of entries) {

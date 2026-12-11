@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
-const AxeBuilder = require("@axe-core/playwright").default;
+const AxeBuilder = require("@axe-core/playwright").default;\n\nasync function revealAnimatedSections(page) {\n  await page.evaluate(async () => {\n    const step = Math.max(400, Math.floor(window.innerHeight * 0.75));\n    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {\n      window.scrollTo(0, y);\n      await new Promise((resolve) => setTimeout(resolve, 100));\n    }\n    window.scrollTo(0, 0);\n  });\n  await page.waitForTimeout(700);\n}
 
 test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {
   const pageErrors = [];

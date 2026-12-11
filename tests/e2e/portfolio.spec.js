@@ -11,7 +11,8 @@ async function revealAnimatedSections(page) {
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(700);\n  await page.addStyleTag({ content: "[data-aos] { opacity: 1 !important; transform: none !important; visibility: visible !important; }" });
+  await page.waitForTimeout(700);
+  await page.addStyleTag({ content: "[data-aos] { opacity: 1 !important; transform: none !important; visibility: visible !important; }" });
 }
 
 test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {

@@ -1,5 +1,3 @@
-import "./styles.css";
-
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector("#header");
   const toggle = document.querySelector(".header-toggle");

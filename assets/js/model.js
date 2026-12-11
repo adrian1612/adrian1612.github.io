@@ -142,11 +142,6 @@ class Info {
                 { title: 'Supplier', src: '/assets/img/Projects/Purchasing/Supplier.png' },
             ]
         },]
-        this.gitRelease = [{
-            Title: 'SQL Server Backup Tool',
-            Description: `Backup all SQL Server databases to a specified folder. It can also restore the database from the backup file.`,
-            Link: 'https://github.com/adrian1612/SQLBak/releases/tag/sqlbak'
-        }];
         this.randomInterval = function () {
             var min = 1500, max = 5000;
             return Math.floor(Math.random() * (max - min + 1) + min);

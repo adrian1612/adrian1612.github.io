@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const fs = require("node:fs");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("homepage presents the selected enterprise portfolio", async ({ page }, testInfo) => {
+test("homepage presents the social-style developer profile", async ({ page }, testInfo) => {
   const errors = [];
   const failedRequests = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -11,8 +11,10 @@ test("homepage presents the selected enterprise portfolio", async ({ page }, tes
   });
 
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator(".brand-name")).toContainText("ADRIAN JASPIO");
-  await expect(page.locator("#hero h1")).toContainText("Software that");
+  await expect(page.locator(".brand-name")).toContainText("adrian.jaspio");
+  await expect(page.locator("#hero h1")).toBeVisible();
+  await expect(page.locator(".profile-sidebar")).toBeVisible();
+  await expect(page.locator(".profile-tabs a")).toHaveCount(4);
   await expect(page.locator("#work .featured-project h3")).toContainText("Quality Monitoring");
   await expect(page.locator("#work .secondary-project h3")).toContainText("Program Management System");
   await expect(page.locator("#work .scope-list > div")).toHaveCount(3);
@@ -30,7 +32,7 @@ test("homepage presents the selected enterprise portfolio", async ({ page }, tes
 
 test("the profile image loads successfully", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const profileImage = page.locator(".portrait-frame img");
+  const profileImage = page.locator(".profile-avatar");
   await expect(profileImage).toBeVisible();
   await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 15000 });
   const broken = await profileImage.evaluate(image => !image.complete || image.naturalWidth === 0 ? image.getAttribute("src") : null);
@@ -94,7 +96,7 @@ test("resume download and SEO metadata are available", async ({ page, request })
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect((await response.body()).byteLength).toBeGreaterThan(0);
-  await expect(page).toHaveTitle(/Adrian A\. Jaspio.*\.NET Software Engineer/);
+  await expect(page).toHaveTitle(/Adrian Jaspio.*Developer Profile/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /portfolio/i);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://adrian1612.github.io/");
 });

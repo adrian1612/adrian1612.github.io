@@ -2,7 +2,7 @@ name: Portfolio Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, social-profile-redesign]
   pull_request:
     branches: [main]
   workflow_dispatch:

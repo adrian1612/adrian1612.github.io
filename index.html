@@ -79,7 +79,7 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <p class="hero-eyebrow">.NET SOFTWARE ENGINEER · ENTERPRISE APPLICATIONS</p>
         <h2><span data-bind="text: Info.fullname"></span></h2>
-        <p>I'm <span class="typed" data-typed-items="a .NET Full-Stack Developer, a Problem Solver, a Systems Builder, a Continuous Learner">Developer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+        <p>I build <span class="typed" data-typed-items="enterprise applications,business systems,backend services,maintainable software">business software</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
         <p class="hero-subtitle">I develop and maintain business applications across the stack, connecting operational workflows, backend services, and data into dependable software.</p>
         <div class="hero-actions">
           <a href="#project" class="btn-modern btn-modern-primary">View Projects</a>
@@ -183,17 +183,11 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="skills-content skills-animation">
-          <div class="skills-list">
+          <div class="skills-list technical-skill-list">
             <!--ko foreach: Info.skills-->
-            <div class="progress">
-              <span class="skill"><span data-bind="text: Name"></span> <i class="val"><span data-bind="text: Value"></span>%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" data-bind="attr: { 'aria-valuenow': Value, 'aria-label': Name + ' proficiency' }" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
+            <span class="tech-badge" data-bind="text: Name"></span>
             <!--/ko-->
-          </div>
-        </div>
+          </div>       </div>
 
       </div>
 

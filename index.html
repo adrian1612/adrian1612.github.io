@@ -34,6 +34,7 @@
         <ul>
           <li><a href="#hero" class="active" aria-current="page">Profile</a></li>
           <li><a href="#work">Projects</a></li>
+          <li><a href="#libraries">Libraries</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#expertise">Skills</a></li>
           <li><a href="#about">Background</a></li>
@@ -55,7 +56,7 @@
           <div class="sidebar-stat"><span>CORE STACK</span><strong>C# · .NET · SQL Server</strong></div>
           <div class="sidebar-stat"><span>LOCATION</span><strong>Philippines</strong></div>
         </section>
-        <section class="sidebar-card sidebar-links"><h3>Explore profile</h3><a href="#work"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Selected projects</a><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Career history</a><a href="#expertise"><i class="fa-solid fa-code" aria-hidden="true"></i> Technical skills</a><a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i> About me</a></section>
+        <section class="sidebar-card sidebar-links"><h3>Explore profile</h3><a href="#work"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Selected projects</a><a href="#libraries"><i class="fa-solid fa-box-open" aria-hidden="true"></i> NuGet packages</a><a href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Career history</a><a href="#expertise"><i class="fa-solid fa-code" aria-hidden="true"></i> Technical skills</a><a href="#about"><i class="fa-solid fa-user" aria-hidden="true"></i> About me</a></section>
         <section class="sidebar-card sidebar-connect"><span class="sidebar-overline">LET’S CONNECT</span><p>Interested in building useful software together?</p><a href="#contact">Get in touch <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
       </aside>
       <div class="feed-column">
@@ -164,10 +165,80 @@
       </div>
     </section>
 
+    <section id="libraries" class="section libraries-section feed-card">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><p class="section-kicker">04 / DEVELOPER PRODUCTS</p><h2>Reusable libraries.<br><em>Practical tooling.</em></h2></div>
+          <p class="section-lead">Independent .NET libraries and the product website built to make them useful, discoverable, and easier to adopt.</p>
+        </div>
+
+        <article class="library-feature">
+          <div class="library-feature-copy">
+            <div class="project-meta"><span>FLAGSHIP .NET LIBRARY</span><span>AJDBLIB CORE / 1.1.0</span></div>
+            <p class="project-type">DATA ACCESS · .NET</p>
+            <h3>AJDBLIB <em>CORE</em></h3>
+            <p class="library-description">A SQL-first micro-ORM built on provider-neutral ADO.NET. It keeps SQL and connection ownership explicit while providing synchronous and asynchronous execution, parameter binding, object mapping, transactions, paging, and bulk-insert options.</p>
+            <div class="project-tags"><span>.NET 8–11</span><span>ADO.NET</span><span>SQL-FIRST</span><span>SYNC + ASYNC</span><span>PROVIDER ADAPTERS</span></div>
+            <div class="package-family-heading"><span>PACKAGE FAMILY</span><span>07 PACKAGES</span></div>
+            <div class="package-family-list">
+              <!--ko foreach: Info.nugetPublished-->
+              <a class="package-family-item" data-bind="attr: { href: Link, 'aria-label': 'Open NuGet package ' + Title }" target="_blank" rel="noopener noreferrer">
+                <span class="package-family-icon"><i data-bind="css: Icon" aria-hidden="true"></i></span>
+                <span class="package-family-name" data-bind="text: Title"></span>
+                <span class="package-family-version" data-bind="text: Version"></span>
+                <i class="fa-solid fa-arrow-up-right-from-square package-family-arrow" aria-hidden="true"></i>
+              </a>
+              <!--/ko-->
+            </div>
+            <div class="library-actions">
+              <a class="inline-link" href="https://www.nuget.org/packages/AJDBLib.Core/1.1.0" target="_blank" rel="noopener noreferrer">View on NuGet <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="inline-link" href="https://adrian1612.github.io/AJDBLIB.CORE.SITE/" target="_blank" rel="noopener noreferrer">Product & documentation site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <aside class="library-architecture" aria-label="AJDBLIB CORE package ecosystem">
+            <div class="library-panel-head"><span>PACKAGE ECOSYSTEM</span><span>01 / 07</span></div>
+            <div class="library-core-node"><span>CORE ENGINE</span><strong>AJDBLib.Core</strong><small>SQL EXECUTION · MAPPING · PAGING</small></div>
+            <div class="library-connector"><span>OPTIONAL EXTENSIONS</span></div>
+            <div class="library-adapter-grid">
+              <div><strong>SQL Server</strong><small>Native bulk operations</small></div>
+              <div><strong>PostgreSQL</strong><small>Binary COPY adapter</small></div>
+              <div><strong>MySQL</strong><small>Native bulk operations</small></div>
+              <div><strong>SQLite</strong><small>Provider integration</small></div>
+              <div><strong>Dependency Injection</strong><small>Scoped registration</small></div>
+              <div><strong>FileDB</strong><small>JSON · JSON Lines · logging</small></div>
+            </div>
+            <p class="library-panel-foot">Install only the provider and integration packages your application needs.</p>
+          </aside>
+        </article>
+
+        <div class="developer-project-grid">
+          <article class="developer-project-card">
+            <div class="developer-project-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+            <div class="developer-project-meta"><span>ORIGINAL .NET LIBRARY</span><span>1.0.2</span></div>
+            <h3>AJDBLib</h3>
+            <p>A lightweight database-access library for .NET Framework 4.8, with query helpers, object mapping, parameterized queries, and support for multiple database providers.</p>
+            <div class="project-tags"><span>.NET FRAMEWORK 4.8</span><span>DATABASE ACCESS</span><span>OBJECT MAPPING</span></div>
+            <a class="inline-link" href="https://www.nuget.org/packages/AJDBLib/" target="_blank" rel="noopener noreferrer">View NuGet package <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+          <article class="developer-project-card website-project-card">
+            <div class="developer-project-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+            <div class="developer-project-meta"><span>PRODUCT WEBSITE</span><span>DOCUMENTATION</span></div>
+            <h3>AJDBLIB.CORE.SITE</h3>
+            <p>The public product website for AJDBLIB CORE, bringing together product information, package guidance, getting-started material, developer documentation, and API references.</p>
+            <div class="project-tags"><span>TAILWIND CSS</span><span>JAVASCRIPT</span><span>PLAYWRIGHT</span><span>GITHUB PAGES</span></div>
+            <div class="developer-project-links">
+              <a class="inline-link" href="https://adrian1612.github.io/AJDBLIB.CORE.SITE/" target="_blank" rel="noopener noreferrer">Visit website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="inline-link" href="https://github.com/adrian1612/AJDBLIB.CORE.SITE" target="_blank" rel="noopener noreferrer">View source <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="expertise" class="section expertise-section feed-card">
       <div class="page-width">
         <div class="section-heading">
-          <div><p class="section-kicker">04 / TECHNICAL EXPERTISE</p><h2>Engineering across<br><em>the stack.</em></h2></div>
+          <div><p class="section-kicker">05 / TECHNICAL EXPERTISE</p><h2>Engineering across<br><em>the stack.</em></h2></div>
           <p class="section-lead">The tools and practices represented in my work building, integrating, and improving business software.</p>
         </div>
         <div class="expertise-layout">
@@ -183,7 +254,7 @@
     </section>
 
     <section id="contact" class="contact-section feed-card">
-      <div class="page-width contact-inner"><div><p class="section-kicker">05 / CONTACT</p><h2>Have a good problem<br><em>to solve?</em></h2><p>For professional opportunities, software engineering roles, and project inquiries, let's connect.</p></div><div class="contact-action"><span>START A CONVERSATION</span><a data-bind="attr: { href: 'mailto:' + Info.Email }, text: Info.Email"></a><a class="contact-arrow" data-bind="attr: { href: 'mailto:' + Info.Email }" aria-label="Email Adrian">↗</a></div></div>
+      <div class="page-width contact-inner"><div><p class="section-kicker">06 / CONTACT</p><h2>Have a good problem<br><em>to solve?</em></h2><p>For professional opportunities, software engineering roles, and project inquiries, let's connect.</p></div><div class="contact-action"><span>START A CONVERSATION</span><a data-bind="attr: { href: 'mailto:' + Info.Email }, text: Info.Email"></a><a class="contact-arrow" data-bind="attr: { href: 'mailto:' + Info.Email }" aria-label="Email Adrian">↗</a></div></div>
     </section>
       </div>
     </div>

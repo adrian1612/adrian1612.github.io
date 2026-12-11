@@ -1,0 +1,32 @@
+/*
+ * Tailwind CSS v4 foundation.
+ * Preflight is intentionally excluded during the Bootstrap coexistence phase.
+ * Enable the full Tailwind import only after Bootstrap and legacy base styles are removed.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --color-petrol-50: #e2efed;
+  --color-petrol-400: #6fa9a1;
+  --color-petrol-500: #164e4a;
+  --color-petrol-600: #103d39;
+
+  --color-graphite-950: #111827;
+  --color-graphite-900: #172033;
+
+  --color-warm-50: #f5f6f8;
+  --color-slate-muted: #667085;
+  --color-surface: #ffffff;
+  --color-border: #e4e7ec;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}

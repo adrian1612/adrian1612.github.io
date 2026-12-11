@@ -30,8 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Audit dependency vulnerabilities
+        run: npm audit --audit-level=high
+
       - name: Build production assets
         run: npm run build
+
+      - name: Verify production build contents
+        run: node scripts/verify-production-build.js
 
       - name: Run unit tests
         run: npm run test:unit

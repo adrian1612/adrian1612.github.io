@@ -80,3 +80,20 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 14
+
+  production-smoke:
+    name: Deployed production smoke checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [unit-tests, browser-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify deployed GitHub Pages website
+        run: node scripts/production-smoke.js

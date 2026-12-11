@@ -28,34 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.querySelectorAll("[data-gallery]").forEach((gallery) => {
-    const slides = [...gallery.querySelectorAll(".gallery-slide")];
-    const previous = gallery.querySelector("[data-gallery-prev]");
-    const next = gallery.querySelector("[data-gallery-next]");
-    const currentLabel = gallery.querySelector("[data-gallery-current]");
-    const totalLabel = gallery.querySelector("[data-gallery-total]");
-    let activeIndex = 0;
-
-    if (totalLabel) totalLabel.textContent = String(slides.length).padStart(2, "0");
-
-    function showSlide(index) {
-      if (!slides.length) return;
-      activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        const active = slideIndex === activeIndex;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", String(!active));
-      });
-      if (currentLabel) currentLabel.textContent = String(activeIndex + 1).padStart(2, "0");
-      if (previous) previous.disabled = slides.length < 2;
-      if (next) next.disabled = slides.length < 2;
-    }
-
-    previous?.addEventListener("click", () => showSlide(activeIndex - 1));
-    next?.addEventListener("click", () => showSlide(activeIndex + 1));
-    showSlide(0);
-  });
-
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);

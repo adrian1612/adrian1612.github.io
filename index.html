@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Adrian Jaspio | .NET Full-Stack Developer</title>
   <meta content="Portfolio of Adrian Jaspio, a .NET full-stack developer focused on building reliable business systems, APIs, and modern web applications." name="description">
-  <meta content="Adrian Jaspio, .NET Developer, Full-Stack Developer, Portfolio, ASP.NET, C#, SQL Server" name="keywords">
+  <meta content="Adrian Jaspio, .NET Developer, Full-Stack Developer, Portfolio, ASP.NET, C#, SQL Server" name="keywords">\n  <meta name="theme-color" content="#040b14">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="Adrian Jaspio | .NET Full-Stack Developer">\n  <meta property="og:description" content="Portfolio of Adrian Jaspio, a .NET full-stack developer focused on reliable business systems, APIs, and modern web applications.">\n  <meta property="og:url" content="https://adrian1612.github.io/">\n  <meta property="og:image" content="https://adrian1612.github.io/assets/img/profile.jpg">\n  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -32,10 +32,10 @@
 <body class="index-page">
 
   <header id="header" class="header top-header dark-background d-flex flex-column">
-    <i class="header-toggle d-xl-none bi bi-list"></i>
+    <button type="button" class="header-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
 
     <div class="profile-img">
-      <img data-bind="attr: { src: Info.profile }" alt="" class="img-fluid rounded">
+      <img data-bind="attr: { src: Info.profile }" alt="Portrait of Adrian Jaspio" class="img-fluid rounded">
     </div>
 
     <a href="index.html" class="logo d-flex align-items-center justify-content-center">
@@ -96,7 +96,7 @@
 
         <div class="row gy-4 justify-content-center">
           <div class="col-lg-4">
-            <img data-bind="attr: { src: Info.AboutPicture }" class="img-fluid" alt="">
+            <img data-bind="attr: { src: Info.AboutPicture }" class="img-fluid" alt="Adrian Jaspio profile photograph">
           </div>
           <div class="col-lg-8 content">
             <h2>.NET Full-Stack Developer</h2>
@@ -281,13 +281,13 @@
           <div data-bind="attr: { id: 'caro_' + $index() }" class="carousel carousel-dark slide project-carousel" data-bs-ride="carousel">
             <div class="carousel-indicators">
               <!--ko foreach: Imgs-->
-              <button type="button" data-bind="attr: { 'data-bs-target': '#caro_' + $parentContext.$index(), 'data-bs-slide-to': $index() }, css: { active: $index() == 0 }"></button>
+              <button type="button" data-bind="attr: { 'data-bs-target': '#caro_' + $parentContext.$index(), 'data-bs-slide-to': $index(), 'aria-label': 'Show ' + title }, css: { active: $index() == 0 }"></button>
               <!--/ko-->
             </div>
             <div class="carousel-inner">
               <!--ko foreach: Imgs-->
               <div data-bind="css: { active: $index() == 0 }, attr: { 'data-bs-interval': $root.Info.randomInterval()}" class="carousel-item">
-                <img data-bind="attr: { src: src}" class="d-block w-100" alt="...">
+                <img data-bind="attr: { src: src, alt: title}" class="d-block w-100">
                 <div class="carousel-caption d-none d-md-block">
                   <h5><span data-bind="text: title"></span></h5>
                 </div>

@@ -725,3 +725,20 @@ main { padding: 92px 0 42px; }
   .experience-date { font-size: 9px; }
   .experience-detail h3 { font-size: 15px; }
 }
+
+
+/* WCAG AA contrast corrections for compact profile and technical labels. */
+.sidebar-stat span,.sidebar-overline { color: #53616b; }
+.profile-kicker { color: #4f606b; }
+.profile-kicker>span:not(.status-dot) { color: #596873; }
+.profile-tabs-note { color: #596873; }
+.node-icon { color: #315d55; }
+.architecture-node small { color: #53615c; }
+.architecture-connector { color: #53615c; }
+.secondary-index { color: #53616b; }
+.scope-list>div>span { color: #315d55; }
+.scope-list small,.scope-footnote { color: #53615c; }
+.experience-intro .mono-label,.expertise-feature>.mono-label { color: #45675e; }
+.contact-inner .section-kicker,.contact-action>span { color: #315d55; }
+.site-footer { color: #53616b; }
+.site-footer a { color: #315d55; }

@@ -44,13 +44,17 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
 
 test("all local images load successfully", async ({ page }) => {
   await page.goto("/_preview/tailwind-preview.html", { waitUntil: "networkidle" });
-  await page.locator("img").evaluateAll(async (images) => {
-    await Promise.all(images.map(async (image) => {
+  await page.locator("img").evaluateAll((images) => {
+    images.forEach((image) => {
       image.loading = "eager";
       image.removeAttribute("loading");
-      try { await image.decode(); } catch { /* The assertion below reports failed images. */ }
-    }));
+    });
   });
+  await page.waitForFunction(
+    () => [...document.images].every((image) => image.complete),
+    null,
+    { timeout: 15000 }
+  );
 
   const brokenImages = await page.locator("img").evaluateAll((images) =>
     images

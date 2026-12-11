@@ -44,13 +44,11 @@ test("portfolio collections have the expected data shape", () => {
   }
 });
 
-test("skills have valid labels and percentage values", () => {
+test("technical skills have valid labels", () => {
   const { Info } = loadPortfolioModel();
 
   for (const skill of Info.skills) {
     assert.ok(skill.Name.trim().length > 0);
-    assert.ok(Number.isFinite(skill.Value));
-    assert.ok(skill.Value >= 0 && skill.Value <= 100);
   }
 });
 

@@ -1164,3 +1164,32 @@ a:focus-visible,button:focus-visible {
 .social-links a > i:last-child { font-size: .72em; opacity: .8; }
 .sidebar-connect > a i { margin-left: 4px; }
 .contact-arrow i,.scroll-top i { margin: 0; }
+
+
+/* Primary top navigation: clean text emphasis with a straight underline only. */
+.navmenu a:not(.nav-cta) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 2px solid transparent;
+  color: #d5e1eb;
+  transition: color .2s ease, border-color .2s ease;
+}
+.navmenu a:not(.nav-cta):hover {
+  color: #ffffff;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom-color: transparent;
+}
+.navmenu a:not(.nav-cta).active {
+  color: #a5e4f7;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom-color: #83d3ef;
+}
+@media (max-width: 820px) {
+  .navmenu a:not(.nav-cta):hover,
+  .navmenu a:not(.nav-cta).active {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

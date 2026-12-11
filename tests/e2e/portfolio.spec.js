@@ -123,7 +123,7 @@ test("mobile navigation closes after selecting a section", async ({ page }) => {
 
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.locator("#header")).toHaveClass(/header-show/);
-  await page.locator("#navmenu a[href="#about"]").click();
+  await page.locator('#navmenu a[href="#about"]').click();
   await expect(page.locator("#header")).not.toHaveClass(/header-show/);
   await expect(page).toHaveURL(/#about$/);
 });

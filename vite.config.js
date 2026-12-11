@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         homepage: "index.html",
-        tailwindPreview: "tailwind-preview.html"
+        tailwindPreview: "_preview/tailwind-preview.html"
       }
     }
   }

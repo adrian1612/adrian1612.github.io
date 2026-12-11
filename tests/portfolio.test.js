@@ -1,0 +1,139 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+function loadPortfolioModel() {
+  let boundModel;
+  const context = {
+    Math,
+    moment: () => ({ diff: () => 30 }),
+    ko: {
+      observable: (value) => value,
+      applyBindings: (model) => { boundModel = model; }
+    }
+  };
+
+  vm.runInNewContext(read("assets/js/model.js"), context, {
+    filename: "assets/js/model.js"
+  });
+
+  assert.ok(boundModel, "model.js should register its view model");
+  return boundModel;
+}
+
+test("portfolio model initializes with a name and contact channels", () => {
+  const { Info } = loadPortfolioModel();
+
+  assert.equal(typeof Info.fullname, "string");
+  assert.ok(Info.fullname.trim().length > 0);
+  assert.match(Info.Email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  assert.match(Info.website.Link, /^https:\/\//);
+});
+
+test("portfolio collections have the expected data shape", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (const key of ["social", "education", "workExperience", "skills", "Projects", "nugetPublished", "gitRelease"]) {
+    assert.ok(Array.isArray(Info[key]), `Info.${key} should be an array`);
+    assert.ok(Info[key].length > 0, `Info.${key} should not be empty`);
+  }
+});
+
+test("skills have valid labels and percentage values", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (const skill of Info.skills) {
+    assert.ok(skill.Name.trim().length > 0);
+    assert.ok(Number.isFinite(skill.Value));
+    assert.ok(skill.Value >= 0 && skill.Value <= 100);
+  }
+});
+
+test("project cards contain images with existing local files", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (const project of Info.Projects) {
+    assert.ok(project.Title.trim().length > 0);
+    assert.ok(project.Description.trim().length > 0);
+    assert.ok(project.Imgs.length > 0);
+
+    for (const image of project.Imgs) {
+      assert.ok(image.title.trim().length > 0);
+      assert.ok(fs.existsSync(path.join(root, image.src)), `Missing project image: ${image.src}`);
+    }
+  }
+});
+
+test("external profile and resource links use HTTPS", () => {
+  const { Info } = loadPortfolioModel();
+  const links = [
+    ...Info.social.map((item) => item.Link),
+    Info.website.Link,
+    ...Info.nugetPublished.map((item) => item.Link),
+    ...Info.gitRelease.map((item) => item.Link)
+  ];
+
+  for (const link of links) {
+    assert.match(link, /^https:\/\//, `Expected HTTPS URL: ${link}`);
+  }
+});
+
+test("project release cards have complete labels and links", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (const item of [...Info.nugetPublished, ...Info.gitRelease]) {
+    assert.ok(item.Title.trim().length > 0);
+    assert.ok(item.Link.trim().length > 0);
+  }
+
+  for (const item of Info.nugetPublished) {
+    assert.ok(item.Version.trim().length > 0);
+    assert.ok(item.Icon.trim().length > 0);
+  }
+});
+
+test("carousel interval stays within its configured range", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (let index = 0; index < 100; index += 1) {
+    const interval = Info.randomInterval();
+    assert.ok(Number.isInteger(interval));
+    assert.ok(interval >= 1500 && interval <= 5000);
+  }
+});
+
+test("homepage navigation targets existing section IDs", () => {
+  const html = read("index.html");
+  const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]));
+  const hashes = [...html.matchAll(/href=["']#([^"'?]+)["']/g)].map((match) => match[1]);
+
+  assert.ok(ids.has("hero"), "homepage should contain its hero section");
+  assert.ok(ids.has("contact"), "homepage should contain its contact section");
+  assert.ok(hashes.length > 0, "homepage should expose in-page navigation");
+
+  for (const hash of hashes) {
+    assert.ok(ids.has(hash), `Navigation target #${hash} does not exist`);
+  }
+});
+
+test("homepage local script, stylesheet, image, and document references exist", () => {
+  const html = read("index.html");
+  const references = [...html.matchAll(/(?:src|href)=["']([^"'#]+)["']/g)]
+    .map((match) => match[1])
+    .filter((value) => !/^(?:https?:)?\/\//i.test(value))
+    .filter((value) => !/^(?:mailto:|tel:|javascript:|data:)/i.test(value));
+
+  for (const reference of references) {
+    const pathname = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
+    if (!pathname || pathname.startsWith("#")) continue;
+    const localPath = pathname.startsWith("/")
+      ? path.join(root, pathname.slice(1))
+      : path.join(root, pathname);
+    assert.ok(fs.existsSync(localPath), `Missing local homepage reference: ${reference}`);
+  }
+});

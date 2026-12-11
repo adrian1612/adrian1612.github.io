@@ -16,6 +16,19 @@
   <link rel="canonical" href="https://adrian1612.github.io/">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="/src/styles.css">
+  <script>
+    (() => {
+      try {
+        const preference = localStorage.getItem("portfolio-theme") || "dark";
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = preference === "system"
+          ? (systemDark ? "dark" : "light")
+          : (preference === "light" ? "light" : "dark");
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
   <link rel="icon" href="/assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +52,17 @@
           <li><a href="#expertise">Skills</a></li>
           <li><a href="#about">Background</a></li>
           <li><a href="#contact" class="nav-cta">Connect <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+          <li class="appearance-item">
+            <button class="appearance-trigger" type="button" aria-label="Change color theme" aria-haspopup="true" aria-expanded="false" aria-controls="appearance-menu">
+              <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Theme</span><i class="fa-solid fa-chevron-down appearance-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="appearance-menu" id="appearance-menu" hidden>
+              <p class="appearance-menu-label">APPEARANCE</p>
+              <button type="button" class="appearance-option" data-theme-choice="dark" aria-pressed="true"><i class="fa-solid fa-moon" aria-hidden="true"></i><span><strong>Midnight Slate</strong><small>Dark theme</small></span><i class="fa-solid fa-check appearance-check" aria-hidden="true"></i></button>
+              <button type="button" class="appearance-option" data-theme-choice="light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i><span><strong>Light Slate</strong><small>Light theme</small></span><i class="fa-solid fa-check appearance-check" aria-hidden="true"></i></button>
+              <button type="button" class="appearance-option" data-theme-choice="system" aria-pressed="false"><i class="fa-solid fa-laptop" aria-hidden="true"></i><span><strong>System</strong><small>Use device preference</small></span><i class="fa-solid fa-check appearance-check" aria-hidden="true"></i></button>
+            </div>
+          </li>
         </ul>
       </nav>
     </div>

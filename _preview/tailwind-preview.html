@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adrian A. Jaspio | .NET Software Engineer</title>
-  <meta name="description" content="Portfolio of Adrian A. Jaspio, a .NET software engineer building enterprise applications, business systems, APIs, and data-driven solutions.">
-  <meta name="keywords" content="Adrian A. Jaspio, .NET Software Engineer, Enterprise Applications, C#, ASP.NET, SQL Server, REST APIs">
-  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Portfolio of Adrian A. Jaspio, a .NET software engineer focused on enterprise applications, business systems, APIs, and data-driven solutions.">
+  <meta name="keywords" content="Adrian A. Jaspio, .NET Software Engineer, C#, ASP.NET, SQL Server, Enterprise Applications">
+  <meta name="theme-color" content="#111d24">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Adrian A. Jaspio | .NET Software Engineer">
-  <meta property="og:description" content="Portfolio of Adrian Jaspio, a .NET software engineer focused on reliable business systems, APIs, and maintainable applications.">
+  <meta property="og:description" content="Enterprise application development, backend systems, and practical software engineering.">
   <meta property="og:url" content="https://adrian1612.github.io/">
   <meta property="og:image" content="https://adrian1612.github.io/assets/img/profile.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,16 +17,15 @@
   <link rel="icon" href="/assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="min-h-screen bg-warm-50 font-sans text-graphite-950 antialiased">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header id="header" class="site-header">
-    <div class="site-header-inner">
-      <a href="#hero" class="logo">
-        <span class="logo-mark" aria-hidden="true">AJ</span>
-        <span class="sitename" data-bind="text: Info.fullname"></span>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#hero" aria-label="Adrian Jaspio home">
+        <span class="brand-mark">AJ<span>.</span></span>
+        <span class="brand-name">ADRIAN JASPIO <small>.NET SOFTWARE ENGINEER</small></span>
       </a>
       <button class="header-toggle" type="button" aria-label="Open navigation" aria-controls="navmenu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -34,219 +33,146 @@
       <nav id="navmenu" class="navmenu" aria-label="Primary navigation">
         <ul>
           <li><a href="#hero" class="active" aria-current="page">Home</a></li>
-          <li><a href="#project">Work</a></li>
-          <li><a href="#skills">Expertise</a></li>
-          <li><a href="#resume">Experience</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#expertise">Expertise</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#publish">Resources</a></li>
-          <li><a href="#contact" class="nav-contact">Contact</a></li>
+          <li><a href="#contact" class="nav-cta">Let's talk <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section id="hero" class="hero-section">
+    <section id="hero" class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="section-shell hero-inner">
+      <div class="hero-inner page-width">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span>.NET SOFTWARE ENGINEER <span class="eyebrow-divider">/</span> ENTERPRISE APPLICATIONS</p>
-          <h1>Engineering dependable software for <span>real business work.</span></h1>
-          <p class="hero-lead">I'm <strong data-bind="text: Info.fullname"></strong>, a .NET software engineer building and maintaining business applications across frontend, backend, and data layers.</p>
-          <p class="hero-detail">My work connects operational workflows, backend services, and databases into software that teams can rely on.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> .NET SOFTWARE ENGINEER <span class="eyebrow-slash">/</span> ENTERPRISE APPLICATIONS</p>
+          <h1>Software that<br>works as hard<br>as <em>business does.</em></h1>
+          <p class="hero-intro">I'm <strong data-bind="text: Info.fullname"></strong>. I build and maintain business applications across frontend, backend, and data layers.</p>
           <div class="hero-actions">
-            <a href="#project" class="button button-primary">Explore my work <span aria-hidden="true">↗</span></a>
-            <a href="#contact" class="button button-outline">Get in touch</a>
+            <a class="button button-light" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="/assets/doc/ADRIAN JASPIO.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-meta">
-            <span><i class="status-dot" aria-hidden="true"></i> Focused on maintainable enterprise applications</span>
-            <span class="hero-meta-code">C# · .NET · SQL SERVER</span>
+          <div class="hero-foot">
+            <span>CORE STACK</span><strong>C# <b>·</b> .NET <b>·</b> SQL SERVER</strong>
+            <span class="hero-foot-note">Enterprise systems · APIs · Data</span>
           </div>
         </div>
-        <aside class="hero-panel" aria-label="Engineering profile">
-          <div class="panel-topline"><span>ENGINEERING PROFILE</span><span>01 / 04</span></div>
-          <div class="panel-orbit" aria-hidden="true">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="orbit-core"><span>.NET</span><small>ENGINEERING</small></div>
-            <span class="orbit-node node-one">C#</span><span class="orbit-node node-two">SQL</span><span class="orbit-node node-three">API</span>
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <img data-bind="attr: { src: Info.profile }" alt="Portrait of Adrian Jaspio" fetchpriority="high">
+            <div class="portrait-index">01 <span>/</span> ENGINEERING PROFILE</div>
           </div>
-          <div class="panel-bottom">
-            <div><span class="panel-label">PRIMARY STACK</span><strong>C# / .NET</strong></div>
-            <div><span class="panel-label">ENGINEERING FOCUS</span><strong>Enterprise systems</strong></div>
-          </div>
-        </aside>
-      </div>
-      <div class="hero-bottom-rule"></div>
-    </section>
-
-    <section id="about" class="section-block">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="section-kicker">01 — PROFILE</p><h2>About <span>me</span></h2></div>
-          <p class="section-intro">A practical engineering approach grounded in business applications, maintainable code, and dependable systems.</p>
-        </div>
-        <div class="about-layout">
-          <div class="about-photo-wrap">
-            <img data-bind="attr: { src: Info.AboutPicture }" class="about-photo" alt="Adrian Jaspio profile photograph" loading="lazy" decoding="async">
-            <div class="photo-caption"><span>ADRIAN A. JASPIO</span><span>SOFTWARE ENGINEER</span></div>
-          </div>
-          <div class="about-content">
-            <p class="about-lead">I work at the intersection of software engineering and business operations.</p>
-            <p>My experience spans C# and ASP.NET development, REST APIs, SQL Server, application architecture, and the day-to-day engineering needed to keep business systems reliable and maintainable.</p>
-            <p>I've progressed through application programming, full-stack development, senior programming responsibilities, and MIS supervision. That background helps me understand both the technical details and the operational needs behind the systems I build.</p>
-            <div class="about-facts">
-              <div><span>EDUCATION</span><strong data-bind="text: Info.Degree"></strong></div>
-              <div><span>WEBSITE</span><a data-bind="attr: { href: Info.website.Link }, text: Info.website.Name"></a></div>
-              <div><span>EMAIL</span><a data-bind="attr: { href: 'mailto:' + Info.Email }, text: Info.Email"></a></div>
-            </div>
-            <div class="social-links" aria-label="Social profiles">
-              <!--ko foreach: Info.social-->
-              <a data-bind="attr: { href: Link, 'aria-label': Name }" target="_blank" rel="noopener noreferrer"><span data-bind="text: Name"></span><span aria-hidden="true">↗</span></a>
-              <!--/ko-->
-            </div>
-          </div>
+          <div class="visual-note visual-note-top"><span class="note-line"></span><span>BUILDING<br>USEFUL SYSTEMS</span></div>
+          <div class="visual-note visual-note-bottom"><strong>.NET</strong><span>APPLICATION<br>ENGINEERING</span></div>
+          <div class="visual-coordinate">14°33' N &nbsp; 121°01' E</div>
         </div>
       </div>
+      <div class="hero-bottom page-width"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 06</span></div>
     </section>
 
-    <section id="skills" class="section-block section-tinted">
-      <div class="section-shell">
+    <section id="work" class="section work-section">
+      <div class="page-width">
         <div class="section-heading">
-          <div><p class="section-kicker">02 — CAPABILITIES</p><h2>Technical <span>expertise</span></h2></div>
-          <p class="section-intro">Technologies and tools represented in my application development experience.</p>
+          <div><p class="section-kicker">01 / SELECTED WORK</p><h2>Enterprise systems.<br><em>Real-world workflows.</em></h2></div>
+          <p class="section-lead">A closer look at business applications and connected systems from my development experience. The focus is on the engineering behind the workflow—not a wall of screenshots.</p>
+        </div>
+
+        <article class="featured-project">
+          <div class="featured-copy">
+            <div class="project-meta"><span>FEATURED ENTERPRISE SYSTEM</span><span>01 / 02</span></div>
+            <p class="project-type">MANUFACTURING · QUALITY</p>
+            <h3>Quality Monitoring<br><em>System</em></h3>
+            <p class="project-description">A manufacturing-focused Quality Monitoring System represented by a multi-project .NET solution. Its repository structure includes a web application, REST API, batch-processing application, and SQL Server / SSIS data components.</p>
+            <div class="project-tags"><span>.NET</span><span>ASP.NET</span><span>REST API</span><span>SQL SERVER</span><span>SSIS</span></div>
+            <p class="confidential-note"><span aria-hidden="true">↗</span> Presented as an anonymized technical overview. Internal source code and company data are not published here.</p>
+          </div>
+          <div class="architecture-panel" aria-label="High-level QMS solution components">
+            <div class="architecture-top"><span>SOLUTION OVERVIEW</span><span>QMS / .NET</span></div>
+            <div class="architecture-main">
+              <div class="architecture-node node-primary"><span class="node-icon">01</span><div><strong>Web application</strong><small>USER INTERFACE</small></div><span class="node-status">●</span></div>
+              <div class="architecture-connector"><i></i><span>APPLICATION REQUESTS</span><i></i></div>
+              <div class="architecture-node"><span class="node-icon">02</span><div><strong>REST API</strong><small>APPLICATION SERVICES</small></div><span class="node-status">●</span></div>
+              <div class="architecture-connector"><i></i><span>PROCESSING / DATA</span><i></i></div>
+              <div class="architecture-split">
+                <div class="architecture-node small-node"><span class="node-icon">03</span><div><strong>Batch</strong><small>PROCESSING</small></div></div>
+                <div class="architecture-node small-node"><span class="node-icon">04</span><div><strong>SQL / SSIS</strong><small>DATA LAYER</small></div></div>
+              </div>
+            </div>
+            <div class="architecture-bottom"><span>HIGH-LEVEL COMPONENT MAP</span><span>NOT TO SCALE</span></div>
+          </div>
+        </article>
+
+        <article class="secondary-project">
+          <div class="secondary-index">02</div>
+          <div class="secondary-copy"><p class="project-type">BUSINESS OPERATIONS · WEB APPLICATION</p><h3>Program Management System</h3><p>A centralized portal for related business applications, bringing together project, employee, client, dashboard, and reporting functions.</p><div class="project-tags"><span>C# / .NET</span><span>BUSINESS WORKFLOWS</span><span>REPORTING</span></div></div>
+          <figure class="secondary-image"><img src="/assets/img/Projects/PMS/Dashboard.png" alt="Program Management System dashboard interface" loading="lazy" decoding="async"><figcaption>PROGRAM MANAGEMENT SYSTEM / DASHBOARD</figcaption></figure>
+        </article>
+
+        <div class="other-work-heading"><span>MORE BUSINESS APPLICATIONS</span><span>03 — 07</span></div>
+        <div class="other-work-grid">
+          <article class="work-tile"><span>03 / PEOPLE OPERATIONS</span><h3>HR Management</h3><p>Employee records, company structure, holidays, separation, and reporting.</p></article>
+          <article class="work-tile"><span>04 / ASSET CONTROL</span><h3>Gatepass Management</h3><p>Asset monitoring and gatepass request and approval workflows.</p></article>
+          <article class="work-tile"><span>05 / FINANCE</span><h3>Accounting System</h3><p>Journal and chart-of-account functionality for accounting workflows.</p></article>
+          <article class="work-tile"><span>06 / TIME & ATTENDANCE</span><h3>Timekeeping</h3><p>Employee attendance tracking and timekeeping workflows.</p></article>
+          <article class="work-tile"><span>07 / PROCUREMENT</span><h3>Purchasing</h3><p>Supplier information and procurement-related workflows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience-section">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><p class="section-kicker">02 / CAREER</p><h2>Experience built<br><em>over time.</em></h2></div>
+          <div class="heading-aside"><p>Progression through application development, senior programming, and information systems supervision.</p><a class="inline-link" href="/assets/doc/ADRIAN JASPIO.pdf" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="experience-layout">
+          <div class="experience-intro"><span class="mono-label">PROFESSIONAL JOURNEY</span><p>From building application features to supporting the systems and teams behind business operations.</p><div class="experience-mark">AJ<span>.</span></div></div>
+          <div class="experience-list">
+            <!--ko foreach: Info.workExperience-->
+            <article class="experience-item">
+              <div class="experience-date" data-bind="text: Duration"></div>
+              <div class="experience-detail"><h3 data-bind="text: Position"></h3><p class="experience-company" data-bind="text: Company"></p><p class="experience-description" data-bind="text: Description"></p></div>
+            </article>
+            <!--/ko-->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise" class="section expertise-section">
+      <div class="page-width">
+        <div class="section-heading">
+          <div><p class="section-kicker">03 / CAPABILITIES</p><h2>Engineering across<br><em>the stack.</em></h2></div>
+          <p class="section-lead">The tools and practices represented in my work building, integrating, and improving business software.</p>
         </div>
         <div class="expertise-layout">
-          <div class="expertise-statement">
-            <span class="mono-label">CORE ENGINEERING</span>
-            <h3>From application logic to the data behind it.</h3>
-            <p>Building, integrating, and improving business software across the stack—with a focus on clarity, maintainability, and useful outcomes.</p>
-            <div class="expertise-tags"><span>C# / .NET</span><span>FULL-STACK</span><span>DATABASES</span></div>
-          </div>
-          <div class="skills-list" aria-label="Technical skills">
-            <!--ko foreach: Info.skills-->
-            <span class="tech-badge" data-bind="text: Name"></span>
-            <!--/ko-->
-          </div>
+          <div class="expertise-feature"><span class="mono-label">CORE ENGINEERING FOCUS</span><h3>Connect the interface, application logic, and data.</h3><p>Practical development with attention to maintainability, dependable workflows, and the needs of the people using the software.</p></div>
+          <div class="skills-panel"><div class="skills-panel-head"><span>TECHNICAL TOOLKIT</span><span>SELECTED SKILLS</span></div><div class="skills-list" aria-label="Technical skills"><!--ko foreach: Info.skills--><span class="skill-chip" data-bind="text: Name"></span><!--/ko--></div></div>
         </div>
-        <div class="focus-grid">
-          <article class="focus-card"><span class="focus-number">01</span><div><h3>Enterprise application development</h3><p>Developing and maintaining business applications using C#, ASP.NET, JavaScript, and SQL Server.</p></div></article>
-          <article class="focus-card"><span class="focus-number">02</span><div><h3>Backend and API development</h3><p>Building API capabilities and integrating application services to support connected workflows.</p></div></article>
-          <article class="focus-card"><span class="focus-number">03</span><div><h3>Database and systems improvement</h3><p>Improving database-backed workflows, application performance, and maintainability in existing systems.</p></div></article>
+        <div class="focus-strip">
+          <div><span>01</span><h3>Application development</h3><p>C#, ASP.NET, frontend and backend implementation.</p></div>
+          <div><span>02</span><h3>Backend & APIs</h3><p>REST API capabilities and connected application services.</p></div>
+          <div><span>03</span><h3>Data & systems</h3><p>SQL Server, database-backed workflows, and system improvements.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="resume" class="section-block">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="section-kicker">03 — CAREER</p><h2>Professional <span>experience</span></h2></div>
-          <a class="text-link" href="/assets/doc/ADRIAN JASPIO.pdf" target="_blank" rel="noopener noreferrer">Download resume <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="resume-layout">
-          <div class="resume-column">
-            <div class="column-heading"><span class="mono-label">BACKGROUND</span><h3>Education</h3></div>
-            <article class="resume-item resume-summary">
-              <div class="resume-date">PROFILE</div>
-              <div><h4>Adrian Jaspio</h4><p class="resume-description">.NET software engineer with experience developing and maintaining enterprise business applications across full-stack development, senior programming responsibilities, and MIS supervision.</p></div>
-            </article>
-            <!--ko foreach: Info.education-->
-            <article class="resume-item education-item">
-              <div class="resume-date" data-bind="text: Year"></div>
-              <div><h4 data-bind="text: Degree"></h4><p class="resume-place" data-bind="text: School"></p><p class="resume-description" data-bind="text: Address"></p></div>
-            </article>
-            <!--/ko-->
-          </div>
-          <div class="resume-column">
-            <div class="column-heading"><span class="mono-label">CAREER PROGRESSION</span><h3>Work history</h3></div>
-            <!--ko foreach: Info.workExperience-->
-            <article class="resume-item work-item">
-              <div class="resume-date" data-bind="text: Duration"></div>
-              <div><h4 data-bind="text: Position"></h4><p class="resume-place" data-bind="text: Company"></p><p class="resume-description" data-bind="text: Description"></p></div>
-            </article>
-            <!--/ko-->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="project" class="section-block section-tinted">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="section-kicker">04 — SELECTED WORK</p><h2>Business <span>applications</span></h2></div>
-          <p class="section-intro">A selection of business systems and workflows represented in my application development experience.</p>
-        </div>
-        <div class="project-grid">
-          <!--ko foreach: Info.Projects-->
-          <article class="project-card">
-            <div class="project-card-top"><span class="mono-label">BUSINESS SYSTEM</span><span class="project-index" data-bind="text: String($index() + 1).padStart(2, '0')"></span></div>
-            <h3 class="project-title" data-bind="text: Title"></h3>
-            <p class="project-description" data-bind="text: Description"></p>
-            <div class="project-carousel" data-gallery>
-              <div class="gallery-slides">
-                <!--ko foreach: Imgs-->
-                <figure class="gallery-slide" data-bind="css: { 'is-active': $index() === 0 }, attr: { 'aria-hidden': $index() === 0 ? 'false' : 'true' }">
-                  <img data-bind="attr: { src: src, alt: title }" loading="lazy" decoding="async">
-                  <figcaption data-bind="text: title"></figcaption>
-                </figure>
-                <!--/ko-->
-              </div>
-              <div class="gallery-controls">
-                <span class="gallery-count" aria-live="polite"><span data-gallery-current>01</span> / <span data-gallery-total></span></span>
-                <div><button type="button" data-gallery-prev aria-label="Previous screenshot">←</button><button type="button" data-gallery-next aria-label="Next screenshot">→</button></div>
-              </div>
-            </div>
-          </article>
-          <!--/ko-->
-        </div>
-      </div>
-    </section>
-
-    <section id="publish" class="section-block">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="section-kicker">05 — PUBLISHED WORK</p><h2>.NET <span>package</span></h2></div>
-          <p class="section-intro">Reusable .NET components published for practical application development workflows.</p>
-        </div>
-        <div class="resource-grid">
-          <!--ko foreach: Info.nugetPublished-->
-          <article class="resource-card">
-            <img data-bind="attr: { src: Icon, alt: 'NuGet package icon for ' + Title }" width="72" height="72" loading="lazy" decoding="async">
-            <div><span class="mono-label">NUGET PACKAGE</span><h3 data-bind="text: Title"></h3><p>Published version <strong data-bind="text: Version"></strong></p><a data-bind="attr: { href: Link }" class="text-link" target="_blank" rel="noopener noreferrer">View package <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <!--/ko-->
-        </div>
-      </div>
-    </section>
-
-    <section id="git" class="section-block section-tinted">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div><p class="section-kicker">06 — OPEN SOURCE</p><h2>Developer <span>tools</span></h2></div>
-          <p class="section-intro">Utilities and tools released publicly with source code and documentation.</p>
-        </div>
-        <div class="resource-grid">
-          <!--ko foreach: Info.gitRelease-->
-          <article class="resource-card">
-            <div class="resource-icon" aria-hidden="true">⌘</div>
-            <div><span class="mono-label">GITHUB RELEASE</span><h3 data-bind="text: Title"></h3><p data-bind="text: Description"></p><a data-bind="attr: { href: Link }" class="text-link" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <!--/ko-->
-        </div>
+    <section id="about" class="section about-section">
+      <div class="page-width about-layout">
+        <div class="about-heading"><p class="section-kicker">04 / ABOUT</p><h2>A practical<br><em>engineering mindset.</em></h2></div>
+        <div class="about-copy"><p class="about-lead">I approach software as a tool for making complex work clearer, more connected, and easier to maintain.</p><p>My background spans C# and ASP.NET development, REST APIs, SQL Server, application architecture, and collaboration with business stakeholders. Having worked across development and MIS responsibilities, I value both sound implementation and the operational context around a system.</p><div class="about-facts"><div><span>EDUCATION</span><strong data-bind="text: Info.Degree"></strong></div><div><span>BASED IN</span><strong>Philippines</strong></div></div><div class="social-links" aria-label="Social profiles"><!--ko foreach: Info.social--><a data-bind="attr: { href: Link, 'aria-label': Name }" target="_blank" rel="noopener noreferrer"><span data-bind="text: Name"></span><span aria-hidden="true">↗</span></a><!--/ko--></div></div>
       </div>
     </section>
 
     <section id="contact" class="contact-section">
-      <div class="section-shell contact-inner">
-        <div><p class="section-kicker">07 — CONTACT</p><h2>Let's build something <span>useful.</span></h2><p>For professional opportunities, software engineering roles, and project inquiries, feel free to get in touch.</p></div>
-        <a class="contact-email" data-bind="attr: { href: 'mailto:' + Info.Email }, text: Info.Email"></a>
-      </div>
+      <div class="page-width contact-inner"><div><p class="section-kicker">05 / CONTACT</p><h2>Have a good problem<br><em>to solve?</em></h2><p>For professional opportunities, software engineering roles, and project inquiries, let's connect.</p></div><div class="contact-action"><span>START A CONVERSATION</span><a data-bind="attr: { href: 'mailto:' + Info.Email }, text: Info.Email"></a><a class="contact-arrow" data-bind="attr: { href: 'mailto:' + Info.Email }" aria-label="Email Adrian">↗</a></div></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="section-shell"><span>© <span data-current-year></span> Adrian A. Jaspio</span><span class="footer-note">Built with intention. Engineered for clarity.</span><a href="#hero">Back to top ↑</a></div>
-  </footer>
-
+  <footer class="site-footer"><div class="page-width"><span>© <span data-current-year></span> Adrian A. Jaspio</span><span>Designed around the work. Built with care.</span><a href="#hero">Back to top ↑</a></div></footer>
   <button id="scroll-top" class="scroll-top" type="button" aria-label="Back to top">↑</button>
   <script defer src="/assets/js/knockout-3.5.1.js"></script>
   <script defer src="/assets/js/model.js"></script>

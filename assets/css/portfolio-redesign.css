@@ -182,3 +182,9 @@ main.main { display: flex; flex-direction: column; }
   #skills .skills-list { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; align-items: stretch; }
 }
+
+/* Keep the existing social destinations visible in the desktop masthead. */
+#header .social-links { display: flex !important; align-items: center; gap: 7px; margin: 0 max(28px, calc((100vw - var(--content-width))/2 + 28px)) 0 0; }
+#header .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; border-radius: 6px; color: #cbd5e1; background: rgba(255,255,255,.07); font-size: 14px; }
+#header .social-links a:hover { color: #fff; background: var(--accent-color); }
+@media (max-width: 1199px) { #header .social-links { display: none !important; } }

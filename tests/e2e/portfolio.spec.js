@@ -134,3 +134,14 @@ test("theme menu switches, persists, and follows the system preference", async (
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 });
+
+
+test("Light Slate theme meets automated WCAG A and AA checks", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /change color theme/i }).click();
+  await page.locator("#appearance-menu").getByRole("button", { name: /Light Slate/ }).click();
+
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  const serious = results.violations.filter(item => ["serious","critical"].includes(item.impact));
+  expect(serious.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.map(node => node.target) }))).toEqual([]);
+});

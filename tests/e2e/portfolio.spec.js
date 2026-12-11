@@ -15,7 +15,7 @@ async function revealAnimatedSections(page) {
   await page.addStyleTag({ content: "[data-aos] { opacity: 1 !important; transform: none !important; visibility: visible !important; }" });
 }
 
-test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {
+test("homepage loads portfolio content without first-party runtime errors", async ({ page }, testInfo) => {
   const pageErrors = [];
   const failedFirstPartyRequests = [];
 

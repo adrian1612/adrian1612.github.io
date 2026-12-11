@@ -157,7 +157,7 @@ test("resume download and local page resources are served successfully", async (
 test("Knockout-backed portfolio sections render their model data", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
 
-  await expect(page.locator("#skills .progress")).toHaveCount(16);
+  await expect(page.locator("#skills .tech-badge")).toHaveCount(14);
   await expect(page.locator("#resume .resume-item")).toHaveCount(9);
   await expect(page.locator("#project .project-card")).toHaveCount(6);
   await expect(page.locator("#publish .resource-card")).toHaveCount(1);
@@ -168,7 +168,7 @@ test("Knockout-backed portfolio sections render their model data", async ({ page
 test("SEO and social metadata expose the expected canonical portfolio identity", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page).toHaveTitle(/Adrian Jaspio.*Full-Stack Developer/);
+  await expect(page).toHaveTitle(/Adrian A\. Jaspio.*\.NET Software Engineer/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /portfolio/i);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://adrian1612.github.io/");
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");

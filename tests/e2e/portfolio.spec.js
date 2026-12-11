@@ -1,4 +1,5 @@
-const { test, expect } = require("@playwright/test");\nconst fs = require("node:fs");
+const { test, expect } = require("@playwright/test");
+const fs = require("node:fs");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 test("homepage loads portfolio content without first-party runtime errors", async ({ page }) => {
@@ -20,6 +21,9 @@ test("homepage loads portfolio content without first-party runtime errors", asyn
 
   expect(pageErrors).toEqual([]);
   expect(failedFirstPartyRequests).toEqual([]);
+
+  fs.mkdirSync("test-results/visual-review", { recursive: true });
+  await page.screenshot({ path: "test-results/visual-review/desktop-full.png", fullPage: true });
 });
 
 test("all local images load successfully", async ({ page }) => {
@@ -56,6 +60,7 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
   for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#project .project-card").first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
@@ -64,6 +69,12 @@ test("layout does not overflow common mobile and desktop viewports", async ({ pa
 
     expect(dimensions.document, `Horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 1);
   }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#project .project-card").first()).toBeVisible();
+  fs.mkdirSync("test-results/visual-review", { recursive: true });
+  await page.screenshot({ path: "test-results/visual-review/mobile-full.png", fullPage: true });
 });
 
 test("homepage meets automated WCAG A and AA checks for serious and critical issues", async ({ page }) => {

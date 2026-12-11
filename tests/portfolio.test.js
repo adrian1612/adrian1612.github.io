@@ -137,3 +137,72 @@ test("homepage local script, stylesheet, image, and document references exist", 
     assert.ok(fs.existsSync(localPath), `Missing local homepage reference: ${reference}`);
   }
 });
+
+
+test("profile imagery configured in the model exists locally", () => {
+  const { Info } = loadPortfolioModel();
+
+  for (const key of ["profile", "banner", "AboutPicture"]) {
+    const asset = Info[key];
+    assert.ok(typeof asset === "string" && asset.trim(), `Info.${key} should be configured`);
+    assert.ok(fs.existsSync(path.join(root, asset)), `Missing profile asset: ${asset}`);
+  }
+});
+
+test("portfolio model uses unique project names and image paths", () => {
+  const { Info } = loadPortfolioModel();
+  const projectNames = Info.Projects.map((project) => project.Title);
+  const imagePaths = Info.Projects.flatMap((project) => project.Imgs.map((image) => image.src));
+
+  assert.equal(new Set(projectNames).size, projectNames.length, "Project names should be unique");
+  assert.equal(new Set(imagePaths).size, imagePaths.length, "Project image paths should be unique");
+});
+
+test("social and published resource URLs are valid secure URLs", () => {
+  const { Info } = loadPortfolioModel();
+  const entries = [
+    ...Info.social.map((item) => ({ label: item.Name, url: item.Link })),
+    ...Info.nugetPublished.map((item) => ({ label: item.Title, url: item.Link })),
+    ...Info.gitRelease.map((item) => ({ label: item.Title, url: item.Link }))
+  ];
+
+  for (const entry of entries) {
+    assert.ok(entry.label.trim(), "Every external link should have a label");
+    const url = new URL(entry.url);
+    assert.equal(url.protocol, "https:", `${entry.label} should use HTTPS`);
+    assert.ok(url.hostname, `${entry.label} should have a hostname`);
+  }
+});
+
+test("homepage metadata includes search and social sharing essentials", () => {
+  const html = read("index.html");
+
+  for (const property of [
+    'name="description"',
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:url"',
+    'property="og:image"',
+    'name="twitter:card"'
+  ]) {
+    assert.ok(html.includes(property), `Missing metadata: ${property}`);
+  }
+
+  assert.match(html, /<title>[^<]+<\/title>/i);
+  assert.match(html, /<html lang="en">/i);
+});
+
+test("homepage IDs are unique and ARIA controls resolve to existing elements", () => {
+  const html = read("index.html");
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const counts = new Map();
+
+  for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+  const duplicates = [...counts].filter(([, count]) => count > 1).map(([id]) => id);
+  assert.deepEqual(duplicates, [], "Static HTML IDs should be unique");
+
+  const ariaControls = [...html.matchAll(/aria-controls=["']([^"']+)["']/g)].map((match) => match[1]);
+  for (const id of ariaControls) {
+    assert.ok(counts.has(id), `aria-controls references missing ID: ${id}`);
+  }
+});

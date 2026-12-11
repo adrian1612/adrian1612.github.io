@@ -9,8 +9,8 @@
   "scripts": {
     "test": "node --test",
     "test:unit": "node --test",
-    "test:e2e": "playwright test",
-    "test:all": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:e2e": "npm run build && playwright test",
+    "test:all": "npm run test:unit && npm run test:e2e",
     "dev": "vite",
     "build": "vite build && node scripts/copy-static-assets.js",
     "preview": "vite preview"

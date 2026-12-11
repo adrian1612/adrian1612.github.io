@@ -1111,3 +1111,21 @@ a:focus-visible,button:focus-visible {
   .navmenu a { color: #d4dee7; }
   .navmenu a.active,.navmenu a:hover { color: #f5fbff; background: #203449; }
 }
+
+
+/* Active primary navigation state: keep its background dark enough for the light label. */
+.navmenu a.active,
+.navmenu a:hover {
+  color: #f5fbff;
+  background: #203449;
+}
+.navmenu a.active {
+  box-shadow: inset 0 -2px #83d3ef;
+}
+@media (max-width: 820px) {
+  .navmenu a.active,
+  .navmenu a:hover {
+    color: #f5fbff;
+    background: #203449;
+  }
+}

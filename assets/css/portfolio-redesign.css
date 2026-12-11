@@ -188,3 +188,5 @@ main.main { display: flex; flex-direction: column; }
 #header .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0; border-radius: 6px; color: #cbd5e1; background: rgba(255,255,255,.07); font-size: 14px; }
 #header .social-links a:hover { color: #fff; background: var(--accent-color); }
 @media (max-width: 1199px) { #header .social-links { display: none !important; } }
+
+#skills .technical-skill-list .tech-badge { display: flex; align-items: center; min-height: 52px; padding: 13px 15px; background: #fff; border: 1px solid var(--border-color); border-radius: 9px; color: #344054; font: 650 12px/1.5 var(--default-font); }

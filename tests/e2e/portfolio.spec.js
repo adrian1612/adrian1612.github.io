@@ -133,6 +133,7 @@ test("project carousels advance and return between slides", async ({ page }) => 
 
   const carousel = page.locator("#project .project-carousel").first();
   const slides = carousel.locator(".carousel-item");
+  await carousel.evaluate((element) => window.bootstrap.Carousel.getOrCreateInstance(element).pause());
   await expect(slides.first()).toHaveClass(/active/);
   await carousel.locator(".carousel-control-next").click();
   await expect(slides.nth(1)).toHaveClass(/active/);
@@ -150,7 +151,7 @@ test("resume download and local page resources are served successfully", async (
   const response = await request.get(new URL(resumeHref, page.url()).toString());
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("application/pdf");
-  expect(Number(response.headers()["content-length"] || 0)).toBeGreaterThan(0);
+  expect((await response.body()).byteLength).toBeGreaterThan(0);
 });
 
 test("Knockout-backed portfolio sections render their model data", async ({ page }) => {

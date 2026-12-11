@@ -12,7 +12,9 @@ test("homepage presents the social-style developer profile", async ({ page }, te
 
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator(".brand-name")).toContainText("adrian.jaspio");
-  await expect(page.locator("#hero h1")).toBeVisible();\n  await expect(page.locator(".profile-sidebar")).toBeVisible();\n  await expect(page.locator(".profile-tabs a")).toHaveCount(4);
+  await expect(page.locator("#hero h1")).toBeVisible();
+  await expect(page.locator(".profile-sidebar")).toBeVisible();
+  await expect(page.locator(".profile-tabs a")).toHaveCount(4);
   await expect(page.locator("#work .featured-project h3")).toContainText("Quality Monitoring");
   await expect(page.locator("#work .secondary-project h3")).toContainText("Program Management System");
   await expect(page.locator("#work .scope-list > div")).toHaveCount(3);
@@ -94,7 +96,7 @@ test("resume download and SEO metadata are available", async ({ page, request })
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect((await response.body()).byteLength).toBeGreaterThan(0);
-  await expect(page).toHaveTitle(/Adrian A\. Jaspio.*\.NET Software Engineer/);
+  await expect(page).toHaveTitle(/Adrian Jaspio.*Developer Profile/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /portfolio/i);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://adrian1612.github.io/");
 });

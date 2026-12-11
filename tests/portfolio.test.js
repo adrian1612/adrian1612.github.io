@@ -202,3 +202,21 @@ test("homepage IDs are unique and ARIA controls resolve to existing elements", (
     assert.ok(counts.has(id), `aria-controls references missing ID: ${id}`);
   }
 });
+
+
+test("homepage exposes accessible dark, light, and system theme choices", () => {
+  const html = read("index.html");
+  const styles = read("src/styles.css");
+  const script = read("src/main.js");
+
+  for (const theme of ["dark", "light", "system"]) {
+    assert.match(html, new RegExp(`data-theme-choice="${theme}"`));
+  }
+
+  assert.match(html, /aria-controls="appearance-menu"/);
+  assert.match(html, /id="appearance-menu"/);
+  assert.match(html, /localStorage\.getItem\("portfolio-theme"\)/);
+  assert.match(styles, /html\[data-theme="light"\]/);
+  assert.match(script, /prefers-color-scheme: dark/);
+  assert.match(script, /localStorage\.setItem\(themeStorageKey, themePreference\)/);
+});

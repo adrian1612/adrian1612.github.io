@@ -65,9 +65,13 @@
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
+    // Do not keep the page covered while lazy images or external resources load.
+    const removePreloader = () => preloader.remove();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', removePreloader, { once: true });
+    } else {
+      removePreloader();
+    }
   }
 
   /**

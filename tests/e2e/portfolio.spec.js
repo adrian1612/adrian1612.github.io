@@ -72,7 +72,7 @@ test("mobile navigation is keyboard-operable and exposes its state", async ({ pa
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
-test("layout does not overflow common mobile and desktop viewports", async ({ page }) => {
+test("layout does not overflow common mobile and desktop viewports", async ({ page }, testInfo) => {
   for (const width of [320, 360, 375, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "domcontentloaded" });

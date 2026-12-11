@@ -1801,3 +1801,14 @@ html[data-theme="light"] button:focus-visible { outline-color: #246f99; }
   html[data-theme="light"] .navmenu { background: #fff; border-color: #d5e0e8; }
   html[data-theme="light"] .navmenu a { color: #43596d; }
 }
+
+
+/* Light Slate overrides for text rules that are intentionally important in Midnight Slate. */
+html[data-theme="light"] .availability { color: #286b57 !important; }
+html[data-theme="light"] .about-lead { color: #2b465c !important; }
+html[data-theme="light"] a[aria-label="facebook"] > span[data-bind="text: Name"],
+html[data-theme="light"] a[aria-label="linkedin"] > span[data-bind="text: Name"],
+html[data-theme="light"] a[aria-label="youtube"] > span[data-bind="text: Name"] {
+  color: #286f96 !important;
+}
+html[data-theme="light"] a[href^="mailto:"] { color: #245f80 !important; }

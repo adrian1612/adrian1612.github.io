@@ -47,9 +47,9 @@ test("mobile navigation is keyboard-operable and exposes its state", async ({ pa
   await expect(page.getByRole("button", { name: "Close navigation" })).toHaveAttribute("aria-expanded", "true");
 
   await page.keyboard.press("Escape");
-  // Escape behavior is not currently part of the navigation contract; clicking the toggle closes it.
-  await page.getByRole("button", { name: "Close navigation" }).click();
   await expect(page.locator("#header")).not.toHaveClass(/header-show/);
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
 test("layout does not overflow common mobile and desktop viewports", async ({ page }) => {

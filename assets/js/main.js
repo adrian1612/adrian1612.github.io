@@ -27,6 +27,13 @@
 
   if (headerToggleBtn && header) {
     headerToggleBtn.addEventListener('click', headerToggle);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('header-show')) {
+        headerToggle();
+        headerToggleBtn.focus();
+      }
+    });
   }
 
   /**

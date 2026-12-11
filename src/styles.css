@@ -667,3 +667,61 @@ main { padding: 92px 0 42px; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Portfolio information hierarchy and accessibility refinements */
+:root { --social-muted-strong: #56636d; }
+.experience-item {
+  position: relative;
+  display: grid;
+  align-items: start;
+  padding: 20px 0 20px 16px;
+  border-bottom: 1px solid #e5eaed;
+}
+.experience-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--social-accent);
+  box-shadow: 0 0 0 3px #e8f0ee;
+}
+.experience-date {
+  color: #53616c;
+  font: 600 10px/1.6 var(--font-mono);
+  letter-spacing: -.02em;
+}
+.experience-detail h3 { font-size: 16px; }
+.experience-company { margin-top: 3px; color: #245f58; font-size: 11px; font-weight: 700; }
+.experience-location { margin-top: 2px; color: #596873; font-size: 9px; }
+.experience-description { margin-top: 8px; color: #56636d; font-size: 11px; line-height: 1.7; }
+.experience-intro p { color: #3f505c; }
+.experience-section .heading-aside p,
+.section-lead,
+.heading-aside p,
+.project-description,
+.secondary-copy>p:not(.project-type),
+.work-tile p,
+.expertise-feature p,
+.focus-strip p,
+.about-copy p,
+.contact-inner>div>p:last-child {
+  color: #56636d;
+}
+.project-meta,.architecture-top,.architecture-bottom,.skills-panel-head,.other-work-heading,
+.secondary-meta,.work-tile>span,.about-facts span,.sidebar-overline,
+.confidential-note,.scope-panel-head,.scope-list small,.experience-intro .mono-label {
+  color: #586671;
+}
+.profile-meta,.profile-tabs a,.sidebar-links a,.sidebar-connect p,
+.profile-summary,.about-copy p { color: #4f5e69; }
+.about-facts small { display: block; margin-top: 4px; color: #56636d; font-size: 9px; line-height: 1.5; }
+.availability { color: #3f625b; }
+@media (max-width: 560px) {
+  .experience-item { padding-left: 14px; }
+  .experience-date { font-size: 9px; }
+  .experience-detail h3 { font-size: 15px; }
+}

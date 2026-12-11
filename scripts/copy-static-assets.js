@@ -20,9 +20,11 @@ fs.cpSync(assets, path.join(output, "assets"), {
   force: true
 });
 
-const adsFile = path.join(root, "app-ads.txt");
-if (fs.existsSync(adsFile)) {
-  fs.copyFileSync(adsFile, path.join(output, "app-ads.txt"));
+for (const file of ["app-ads.txt", "robots.txt", "sitemap.xml"]) {
+  const source = path.join(root, file);
+  if (fs.existsSync(source)) {
+    fs.copyFileSync(source, path.join(output, file));
+  }
 }
 
 process.stdout.write("Static portfolio assets copied to dist/.\n");

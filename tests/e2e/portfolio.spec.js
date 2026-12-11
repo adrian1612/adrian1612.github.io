@@ -15,6 +15,9 @@ test("homepage presents the selected enterprise portfolio", async ({ page }, tes
   await expect(page.locator("#hero h1")).toContainText("Software that");
   await expect(page.locator("#work .featured-project h3")).toContainText("Quality Monitoring");
   await expect(page.locator("#work .secondary-project h3")).toContainText("Program Management System");
+  await expect(page.locator("#work .scope-list > div")).toHaveCount(3);
+  await expect(page.locator("#work .secondary-image")).toHaveCount(0);
+  await expect(page.locator("#work img")).toHaveCount(0);
   await expect(page.locator("#contact")).toBeAttached();
   expect(errors).toEqual([]);
   expect(failedRequests).toEqual([]);
@@ -25,15 +28,13 @@ test("homepage presents the selected enterprise portfolio", async ({ page }, tes
   }
 });
 
-test("all local images load successfully", async ({ page }) => {
+test("the profile image loads successfully", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; image.removeAttribute("loading"); }));
+  const profileImage = page.locator(".portrait-frame img");
+  await expect(profileImage).toBeVisible();
   await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 15000 });
-  const broken = await page.locator("img").evaluateAll(images => images
-    .filter(image => image.currentSrc.startsWith(location.origin))
-    .filter(image => !image.complete || image.naturalWidth === 0)
-    .map(image => image.getAttribute("src")));
-  expect(broken).toEqual([]);
+  const broken = await profileImage.evaluate(image => !image.complete || image.naturalWidth === 0 ? image.getAttribute("src") : null);
+  expect(broken).toBeNull();
 });
 
 test("mobile navigation supports keyboard interaction and closes after selection", async ({ page }) => {

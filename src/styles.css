@@ -1129,3 +1129,38 @@ a:focus-visible,button:focus-visible {
     background: #203449;
   }
 }
+
+
+/* Font Awesome interface icon alignment. */
+.sidebar-links a > i:first-child {
+  width: 18px;
+  margin-right: 7px;
+  color: #91d7ef;
+  text-align: center;
+}
+.navmenu a i,
+.profile-meta i,
+.profile-actions i,
+.sidebar-connect > a i,
+.inline-link i,
+.site-footer a i,
+.contact-arrow i,
+.scroll-top i {
+  display: inline-block;
+  margin-left: 5px;
+  line-height: 1;
+}
+.profile-meta i { margin: 0 6px 0 0; color: #91d7ef; }
+.profile-actions i { font-size: .88em; }
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.social-links a > i:first-child {
+  color: #91d7ef;
+  font-size: 1.05em;
+}
+.social-links a > i:last-child { font-size: .72em; opacity: .8; }
+.sidebar-connect > a i { margin-left: 4px; }
+.contact-arrow i,.scroll-top i { margin: 0; }

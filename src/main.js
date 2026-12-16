@@ -102,6 +102,51 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   applyTheme(themePreference);
 
+
+  // Accessible photo gallery with a native modal dialog and keyboard navigation.
+  const galleryDialog = document.querySelector("#gallery-lightbox");
+  const galleryItems = [...document.querySelectorAll("[data-gallery-index]")];
+  const galleryImage = galleryDialog?.querySelector(".gallery-viewer-image");
+  const galleryCaption = galleryDialog?.querySelector("#gallery-caption");
+  const galleryClose = galleryDialog?.querySelector(".gallery-close");
+  const galleryPrevious = galleryDialog?.querySelector(".gallery-previous");
+  const galleryNext = galleryDialog?.querySelector(".gallery-next");
+  const galleryPhotos = [{"number":11,"src":"/assets/img/Image%20%2811%29.jpg"},{"number":12,"src":"/assets/img/Image%20%2812%29.jpg"},{"number":13,"src":"/assets/img/Image%20%2813%29.jpg"},{"number":14,"src":"/assets/img/Image%20%2814%29.jpg"},{"number":15,"src":"/assets/img/Image%20%2815%29.jpg"},{"number":16,"src":"/assets/img/Image%20%2816%29.jpg"},{"number":17,"src":"/assets/img/Image%20%2817%29.jpg"},{"number":18,"src":"/assets/img/Image%20%2818%29.jpg"},{"number":19,"src":"/assets/img/Image%20%2819%29.jpg"},{"number":20,"src":"/assets/img/Image%20%2820%29.jpg"}];
+  let activeGalleryIndex = 0;
+
+  function showGalleryPhoto(index) {
+    if (!galleryImage || !galleryCaption || !galleryPhotos.length) return;
+    activeGalleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const photo = galleryPhotos[activeGalleryIndex];
+    galleryImage.src = photo.src;
+    galleryImage.alt = `Gallery photo ${photo.number}`;
+    galleryCaption.textContent = `Photo ${photo.number} of 20`;
+  }
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      showGalleryPhoto(Number(item.dataset.galleryIndex));
+      if (!galleryDialog?.open) galleryDialog?.showModal();
+      galleryClose?.focus();
+    });
+  });
+
+  galleryClose?.addEventListener("click", () => galleryDialog?.close());
+  galleryPrevious?.addEventListener("click", () => showGalleryPhoto(activeGalleryIndex - 1));
+  galleryNext?.addEventListener("click", () => showGalleryPhoto(activeGalleryIndex + 1));
+  galleryDialog?.addEventListener("click", (event) => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+  galleryDialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showGalleryPhoto(activeGalleryIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showGalleryPhoto(activeGalleryIndex + 1);
+    }
+  });
+
   function closeNavigation(restoreFocus = false) {
     if (!header || !toggle) return;
     header.classList.remove("header-show");

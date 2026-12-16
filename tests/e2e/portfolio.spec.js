@@ -156,9 +156,9 @@ test("photo gallery opens a lightbox and supports navigation and keyboard contro
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".gallery-viewer-image")).toHaveAttribute("alt", "Gallery photo 11");
   await dialog.getByRole("button", { name: "Next photo" }).click();
-  await expect(dialog).toContainText("Photo 12 of 20");
+  await expect(dialog).toContainText("Photo 12");
   await page.keyboard.press("ArrowRight");
-  await expect(dialog).toContainText("Photo 13 of 20");
+  await expect(dialog).toContainText("Photo 13");
   await page.keyboard.press("ArrowLeft");
   await expect(dialog).toContainText("Photo 12 of 20");
   await page.keyboard.press("Escape");

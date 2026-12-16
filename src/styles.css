@@ -2081,3 +2081,41 @@ html[data-theme="light"] .library-feature .package-family-item:hover {
 html[data-theme="light"] .gallery-section { background: #fff; }
 html[data-theme="light"] .gallery-item { background: #e8edf0; border-color: #d8e2e9; }
 html[data-theme="light"] .gallery-item-overlay { color: #fff; }
+
+
+/* Light Slate contrast fixes for hero actions and package-family metadata. */
+html[data-theme="light"] .button-light,
+html[data-theme="light"] .profile-actions .button-light {
+  color: #ffffff !important;
+  background: #245f80 !important;
+  border-color: #245f80 !important;
+}
+html[data-theme="light"] .button-light:hover,
+html[data-theme="light"] .profile-actions .button-light:hover {
+  color: #ffffff !important;
+  background: #194d6a !important;
+  border-color: #194d6a !important;
+}
+html[data-theme="light"] .button-quiet,
+html[data-theme="light"] .profile-actions .button-quiet {
+  color: #263e53 !important;
+  background: #ffffff !important;
+  border-color: #8da0af !important;
+}
+html[data-theme="light"] .button-quiet:hover,
+html[data-theme="light"] .profile-actions .button-quiet:hover {
+  color: #20394f !important;
+  background: #edf4f8 !important;
+  border-color: #6f8799 !important;
+}
+html[data-theme="light"] .package-family-item {
+  color: #263e53 !important;
+  background: #ffffff !important;
+  border-color: #cbdbe5 !important;
+}
+html[data-theme="light"] .package-family-name {
+  color: #263e53 !important;
+}
+html[data-theme="light"] .package-family-version {
+  color: #315c78 !important;
+}

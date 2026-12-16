@@ -220,3 +220,18 @@ test("homepage exposes accessible dark, light, and system theme choices", () => 
   assert.match(script, /prefers-color-scheme: dark/);
   assert.match(script, /localStorage\.setItem\(themeStorageKey, themePreference\)/);
 });
+
+
+test("photo gallery includes all ten newly added images", () => {
+  const html = read("index.html");
+  const script = read("src/main.js");
+  for (let number = 11; number <= 20; number += 1) {
+    const filename = `Image%20%28${number}%29.jpg`;
+    assert.ok(html.includes(filename), `Gallery should render ${filename}`);
+    assert.ok(fs.existsSync(path.join(root, "assets/img", `Image (${number}).jpg`)), `Missing gallery image ${number}`);
+  }
+  assert.match(html, /id="gallery"/);
+  assert.match(html, /id="gallery-lightbox"/);
+  assert.match(script, /ArrowLeft/);
+  assert.match(script, /ArrowRight/);
+});

@@ -145,3 +145,22 @@ test("Light Slate theme meets automated WCAG A and AA checks", async ({ page }) 
   const serious = results.violations.filter(item => ["serious","critical"].includes(item.impact));
   expect(serious.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.map(node => node.target) }))).toEqual([]);
 });
+
+
+test("photo gallery opens a lightbox and supports navigation and keyboard controls", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const gallery = page.locator("#gallery");
+  await expect(gallery.locator(".gallery-item")).toHaveCount(10);
+  await gallery.locator('[data-gallery-index="0"]').click();
+  const dialog = page.getByRole("dialog", { name: "Photo 11" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".gallery-viewer-image")).toHaveAttribute("alt", "Gallery photo 11");
+  await dialog.getByRole("button", { name: "Next photo" }).click();
+  await expect(dialog).toContainText("Photo 12 of 20");
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog).toContainText("Photo 13 of 20");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog).toContainText("Photo 12 of 20");
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});

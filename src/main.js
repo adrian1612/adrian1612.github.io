@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const photo = galleryPhotos[activeGalleryIndex];
     galleryImage.src = photo.src;
     galleryImage.alt = `Gallery photo ${photo.number}`;
-    galleryCaption.textContent = `Photo ${photo.number} of 20`;
+    galleryCaption.textContent = `Photo ${photo.number}`;
   }
 
   galleryItems.forEach((item) => {

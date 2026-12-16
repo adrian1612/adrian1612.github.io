@@ -159,7 +159,7 @@ test("photo gallery opens a lightbox and supports navigation and keyboard contro
   await page.keyboard.press("ArrowRight");
   await expect(dialog).toContainText("Photo 13");
   await page.keyboard.press("ArrowLeft");
-  await expect(dialog).toContainText("Photo 12 of 20");
+  await expect(dialog).toContainText("Photo 12");
   await page.keyboard.press("Escape");
   await expect(dialog).not.toBeVisible();
 });

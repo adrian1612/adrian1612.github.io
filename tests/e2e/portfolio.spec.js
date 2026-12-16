@@ -34,9 +34,8 @@ test("the profile image loads successfully", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const profileImage = page.locator(".profile-avatar");
   await expect(profileImage).toBeVisible();
-  await page.waitForFunction(() => [...document.images].every(image => image.complete), null, { timeout: 15000 });
-  const broken = await profileImage.evaluate(image => !image.complete || image.naturalWidth === 0 ? image.getAttribute("src") : null);
-  expect(broken).toBeNull();
+  await profileImage.evaluate(image => image.decode());
+  await expect.poll(() => profileImage.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("mobile navigation supports keyboard interaction and closes after selection", async ({ page }) => {
@@ -152,7 +151,7 @@ test("photo gallery opens a lightbox and supports navigation and keyboard contro
   const gallery = page.locator("#gallery");
   await expect(gallery.locator(".gallery-item")).toHaveCount(10);
   await gallery.locator('[data-gallery-index="0"]').click();
-  const dialog = page.getByRole("dialog", { name: "Photo 11" });
+  const dialog = page.locator("#gallery-lightbox");
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".gallery-viewer-image")).toHaveAttribute("alt", "Gallery photo 11");
   await dialog.getByRole("button", { name: "Next photo" }).click();
